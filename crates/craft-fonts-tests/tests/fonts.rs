@@ -1061,8 +1061,8 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 51;
-const LATIN_FAMILY_COUNT: usize = 16;
+const LATIN_FACE_COUNT: usize = 56;
+const LATIN_FAMILY_COUNT: usize = 18;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
     "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a";
@@ -1077,6 +1077,12 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "Regular",
         "fonts/inter/Inter-Regular.ttf",
         "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+    ),
+    (
+        "Inter",
+        "Medium",
+        "fonts/inter/Inter-Medium.ttf",
+        "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
     ),
     (
         "Inter",
@@ -1378,6 +1384,30 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "fonts/nunito-sans/NunitoSans-Italic.ttf",
         "d9d5db18f3c11221a4fbb553cbc709391c1179964c7eaa4466ef43c78aa4492f",
     ),
+    (
+        "Outfit",
+        "Medium",
+        "fonts/outfit/Outfit-Medium.ttf",
+        "dc8d9212fc57556a55d01e863071f727cd6264b748e28885d853807aeb186142",
+    ),
+    (
+        "Outfit",
+        "SemiBold",
+        "fonts/outfit/Outfit-SemiBold.ttf",
+        "bf2e1d2a6ec2a67952e8b36edd2b2bb9f340c0cdd10b0ad5145b4dbbc1339608",
+    ),
+    (
+        "Outfit",
+        "Bold",
+        "fonts/outfit/Outfit-Bold.ttf",
+        "f620b69582e06d7e1b3bbde74ed8c5876eadabb038390780db2a3414a1490197",
+    ),
+    (
+        "JetBrains Mono",
+        "Medium",
+        "fonts/jetbrains-mono/JetBrainsMono-Medium.ttf",
+        "31c92d01a8a08528b718a43addf0ad3df0af2ca4b7b3290a452f70f358e14d3d",
+    ),
 ];
 
 #[test]
@@ -1476,7 +1506,7 @@ fn latin_inter_files_and_their_upstream_licence_match_their_hashes() {
         .into_iter()
         .filter(|e| e.family == "Inter")
         .collect();
-    assert_eq!(entries.len(), 4, "{LATIN_MANIFEST}: Inter faces");
+    assert_eq!(entries.len(), 5, "{LATIN_MANIFEST}: Inter faces");
     for e in &entries {
         assert_eq!(e.licence, "OFL-1.1", "{}: licence", e.file);
         assert_eq!(
@@ -1518,7 +1548,7 @@ fn latin_inter_faces_are_the_static_styles_and_glyphs_the_manifest_claims() {
         .into_iter()
         .filter(|e| e.family == "Inter")
         .collect();
-    assert_eq!(entries.len(), 4, "{LATIN_MANIFEST}: Inter faces");
+    assert_eq!(entries.len(), 5, "{LATIN_MANIFEST}: Inter faces");
     for e in &entries {
         let data = bytes_from_entry(e);
         assert_eq!(
@@ -1568,6 +1598,7 @@ fn latin_inter_faces_are_the_static_styles_and_glyphs_the_manifest_claims() {
 
         let expected_weight = match e.style.as_str() {
             "Regular" | "Italic" => 400,
+            "Medium" => 500,
             "SemiBold" => 600,
             "Bold" => 700,
             other => panic!("{}: unexpected Inter style {other:?}", e.file),
@@ -1696,6 +1727,14 @@ fn latin_variable_styles_are_variable_fonts() {
 fn all_latin_licences_match_the_reviewed_upstream_catalog() {
     // Hashes of the unchanged 76ba5a0496503c0e2841abd626295038cbe07cde licence blobs.
     let expected = [
+        (
+            "fonts/jetbrains-mono/OFL.txt",
+            "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad",
+        ),
+        (
+            "fonts/outfit/OFL.txt",
+            "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416",
+        ),
         (
             "fonts/caladea/OFL.txt",
             "ccdab61d371d8c8683a128a92cd7d498dbdb1d37689f7cb21f1bf6b16658d213",

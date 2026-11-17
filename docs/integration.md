@@ -137,8 +137,8 @@ app was built without craft-fonts. Code that uses it must work when it is empty.
 the Latin presentation catalog: Inter, the metric-compatible Office substitutes (Carlito for
 Calibri, Caladea for Cambria, Liberation Sans / Serif / Mono for Arial / Times New Roman /
 Courier New), Source Sans 3, Source Serif 4, Montserrat, Lato, Open Sans, Roboto, Merriweather,
-Playfair Display, Poppins and Nunito Sans. The central catalog is **16 families, 51 faces, about
-19.5 MiB** (20,417,364 bytes of font files). The fonts are listed in `README.md` and
+Playfair Display, Poppins, Nunito Sans, Outfit and JetBrains Mono. The central catalog is **18 families, 56 faces, about
+20.3 MiB** (21,335,628 bytes of font files). The fonts are listed in `README.md` and
 `ATTRIBUTION.md`.
 
 The recipe above reads only `fonts/manifest.txt`, so **apps that don't opt in are unchanged**. An
@@ -162,7 +162,7 @@ const MANIFESTS: &[(&str, &[(&str, &str)])] = &[
 - **Consumer filter (required for some apps).** Eight faces are Adobe-authored: Source Sans 3
   (4) and Source Serif 4 (4), 2,594,420 bytes. They remain in the central catalog and are valid
   OFL-1.1 assets, but a consumer that must not embed Adobe-authored faces skips those two
-  families, leaving **43** permitted Latin faces. DeckCraft already excludes them; FigCraft adds
+  families, leaving **48** permitted Latin faces. DeckCraft already excludes them; FigCraft adds
   the same family filter in its own `build.rs`. The main manifest is unaffected.
 - **Styles.** Most families are static files (`Regular`, `Bold`, `Italic`, `Bold Italic`,
   `SemiBold` / `Semibold` as each family names it). Montserrat, Open Sans, Roboto, Playfair
