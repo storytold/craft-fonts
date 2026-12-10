@@ -8,10 +8,8 @@ repository.workspace = true
 rust-version.workspace = true
 publish = false
 
-[dependencies]
-craft-fonts = { path = "../craft-fonts" }
-
 [dev-dependencies]
+craft-fonts = { path = "../craft-fonts" }
 skrifa = "0.48"
 sha2 = "0.11"
 

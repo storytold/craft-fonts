@@ -1078,8 +1078,8 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 52;
-const LATIN_FAMILY_COUNT: usize = 17;
+const LATIN_FACE_COUNT: usize = 56;
+const LATIN_FAMILY_COUNT: usize = 18;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
     "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a";
@@ -1401,6 +1401,30 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "fonts/noto-sans-condensed/NotoSans-CondensedSemiBold.ttf",
         "b41ecd0838ecd17b706432a01c0d63f8bf977d851cc2cf37242324233edb9294",
     ),
+    (
+        "Figtree",
+        "Regular",
+        "fonts/figtree/Figtree-Regular.ttf",
+        "448d74e778cc9774db27bd86cf451bba982b2e4dc348f610390eb6e3439cf6ca",
+    ),
+    (
+        "Figtree",
+        "Italic",
+        "fonts/figtree/Figtree-Italic.ttf",
+        "462e367f49de2d2b09b712be18a4026c66f196455388d904f1038e8d1c859e11",
+    ),
+    (
+        "Figtree",
+        "SemiBold",
+        "fonts/figtree/Figtree-SemiBold.ttf",
+        "35fc4508d627f8402a7d5ae91d842d1adb36846eea902c0a849642afecd0ac74",
+    ),
+    (
+        "Figtree",
+        "Bold",
+        "fonts/figtree/Figtree-Bold.ttf",
+        "71a35e2bd92a05427e2dc9897bab41f8a865800e148238007735b5934508198a",
+    ),
 ];
 
 #[test]
@@ -1718,7 +1742,8 @@ fn latin_variable_styles_are_variable_fonts() {
 #[test]
 fn all_latin_licences_match_the_reviewed_upstream_catalog() {
     // Hashes of the unchanged 76ba5a0496503c0e2841abd626295038cbe07cde licence blobs, and of
-    // `OFL.txt` from the NotoSans-v2.015 release archive for Noto Sans Condensed.
+    // `OFL.txt` from the NotoSans-v2.015 release archive for Noto Sans Condensed, and Figtree's
+    // `OFL.txt` from erikdkennedy/figtree@032dfa7.
     let expected = [
         (
             "fonts/caladea/OFL.txt",
@@ -1727,6 +1752,10 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         (
             "fonts/carlito/OFL.txt",
             "58402f82a7c332a700294988fe7554fbb0a63a8d27ccc1ee3bbc640311990a00",
+        ),
+        (
+            "fonts/figtree/OFL.txt",
+            "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
         ),
         (
             "fonts/inter/OFL.txt",

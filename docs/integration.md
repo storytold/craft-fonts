@@ -137,8 +137,8 @@ app was built without craft-fonts. Code that uses it must work when it is empty.
 the Latin presentation catalog: Inter, the metric-compatible Office substitutes (Carlito for
 Calibri, Caladea for Cambria, Liberation Sans / Serif / Mono for Arial / Times New Roman /
 Courier New), Source Sans 3, Source Serif 4, Montserrat, Lato, Open Sans, Roboto, Merriweather,
-Playfair Display, Poppins, Nunito Sans and Noto Sans Condensed SemiBold. The central catalog is
-**17 families, 52 faces, about 19.9 MiB** (20,842,320 bytes of font files). The fonts are listed in `README.md` and
+Playfair Display, Poppins, Nunito Sans, Noto Sans Condensed SemiBold and Figtree. The central catalog is
+**18 families, 56 faces, about 20.1 MiB** (21,071,936 bytes of font files). The fonts are listed in `README.md` and
 `ATTRIBUTION.md`.
 
 The recipe above reads only `fonts/manifest.txt`, so **apps that don't opt in are unchanged**. An
@@ -162,7 +162,7 @@ const MANIFESTS: &[(&str, &[(&str, &str)])] = &[
 - **Consumer filter (required for some apps).** Eight faces are Adobe-authored: Source Sans 3
   (4) and Source Serif 4 (4), 2,594,420 bytes. They remain in the central catalog and are valid
   OFL-1.1 assets, but a consumer that must not embed Adobe-authored faces skips those two
-  families, leaving **44** permitted Latin faces. DeckCraft already excludes them; FigCraft adds
+  families, leaving **48** permitted Latin faces. DeckCraft already excludes them; FigCraft adds
   the same family filter in its own `build.rs`. The main manifest is unaffected.
 - **Styles.** Most families are static files (`Regular`, `Bold`, `Italic`, `Bold Italic`,
   `SemiBold` / `Semibold` as each family names it). Montserrat, Open Sans, Roboto, Playfair
@@ -176,6 +176,9 @@ const MANIFESTS: &[(&str, &[(&str, &str)])] = &[
   labels that need to fit a tight width, such as document tab titles. An app that wants only this
   face reads just its row from the manifest. Its x-height is larger than Inter's at the same
   size, so an app that sets it beside Inter scales it to match.
+- **Interface text.** `Figtree` Regular and SemiBold are static faces for interface text
+  (FigCraft's UI font). Figtree covers Latin and Latin Extended only, not Cyrillic, Greek or
+  Vietnamese, so an app that sets its interface in it lists Inter after it as the fallback.
 - **Office documents.** When a document asks for Calibri, Cambria, Arial, Times New Roman or
   Courier New and the system doesn't have it, substitute Carlito, Caladea, Liberation Sans,
   Liberation Serif or Liberation Mono: same advance widths, so line breaks and text boxes match.
