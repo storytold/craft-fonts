@@ -43,7 +43,7 @@ The Symbols variable font keeps its upstream bytes; only its filename changes fr
 
 ## Latin presentation fonts (`fonts/latin-manifest.txt`)
 
-Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 18 families and 56 faces, about 20.1 MiB (21,071,936 bytes of font files). All are OFL-1.1.
+Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 18 families and 57 faces, about 20.2 MiB (21,134,648 bytes of font files). All are OFL-1.1.
 Variable-font files are renamed without their `[axes]` suffix (e.g. `Montserrat[wght].ttf` is
 `Montserrat.ttf`); each licence file is the upstream licence text (upstream `LICENSE.txt`,
 `LICENSE` or `LICENSE.md` for Inter, Liberation and Source) saved as `OFL.txt`. Font files are
@@ -107,6 +107,7 @@ byte-identical to upstream.
 | `fonts/figtree/Figtree-Italic.ttf` | Figtree Italic | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Italic.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 | `fonts/figtree/Figtree-SemiBold.ttf` | Figtree SemiBold | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-SemiBold.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 | `fonts/figtree/Figtree-Bold.ttf` | Figtree Bold | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Bold.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
+| `fonts/figtree/Figtree.ttf` | Figtree (variable) | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/variable) (`fonts/variable/Figtree[wght].ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 
 "Inter", "Carlito", "Caladea", "Liberation", "Source", "Montserrat", "Lato", "Open Sans", "Roboto",
 "Merriweather", "Playfair Display", "Poppins", "Nunito Sans", "Noto" and "Figtree" are the authors' names for their
@@ -117,6 +118,6 @@ compatibility.
 
 The eight **Adobe-authored** Source Sans 3 and Source Serif 4 faces remain in this central catalog
 for provenance and reuse, but consumers that must not embed Adobe fonts filter those two families
-(8 of the 56 faces, 2,594,420 bytes) and keep the remaining 48. DeckCraft already applies that
+(8 of the 57 faces, 2,594,420 bytes) and keep the remaining 49. DeckCraft already applies that
 filter; FigCraft adds it in its own build. Filtering is a consumer obligation and does not change
 the manifest or these pinned hashes.
