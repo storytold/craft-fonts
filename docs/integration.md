@@ -138,7 +138,7 @@ the Latin presentation catalog: Inter, the metric-compatible Office substitutes 
 Calibri, Caladea for Cambria, Liberation Sans / Serif / Mono for Arial / Times New Roman /
 Courier New), Source Sans 3, Source Serif 4, Montserrat, Lato, Open Sans, Roboto, Merriweather,
 Playfair Display, Poppins, Nunito Sans, Noto Sans Condensed SemiBold and Figtree. The central catalog is
-**18 families, 56 faces, about 20.1 MiB** (21,071,936 bytes of font files). The fonts are listed in `README.md` and
+**18 families, 57 faces, about 20.2 MiB** (21,134,648 bytes of font files). The fonts are listed in `README.md` and
 `ATTRIBUTION.md`.
 
 The recipe above reads only `fonts/manifest.txt`, so **apps that don't opt in are unchanged**. An
@@ -177,7 +177,8 @@ const MANIFESTS: &[(&str, &[(&str, &str)])] = &[
   face reads just its row from the manifest. Its x-height is larger than Inter's at the same
   size, so an app that sets it beside Inter scales it to match.
 - **Interface text.** `Figtree` Regular and SemiBold are static faces for interface text
-  (FigCraft's UI font). Figtree covers Latin and Latin Extended only, not Cyrillic, Greek or
+  (FigCraft's UI font). `Figtree` `Variable` (weight 300 to 900, upright only) sets weights in
+  between, such as headings at 550 where SemiBold reads heavy at small sizes. Figtree covers Latin and Latin Extended only, not Cyrillic, Greek or
   Vietnamese, so an app that sets its interface in it lists Inter after it as the fallback.
 - **Office documents.** When a document asks for Calibri, Cambria, Arial, Times New Roman or
   Courier New and the system doesn't have it, substitute Carlito, Caladea, Liberation Sans,
