@@ -1078,7 +1078,7 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 56;
+const LATIN_FACE_COUNT: usize = 57;
 const LATIN_FAMILY_COUNT: usize = 18;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
@@ -1425,6 +1425,12 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "fonts/figtree/Figtree-Bold.ttf",
         "71a35e2bd92a05427e2dc9897bab41f8a865800e148238007735b5934508198a",
     ),
+    (
+        "Figtree",
+        "Variable",
+        "fonts/figtree/Figtree.ttf",
+        "c8d9e77bb970c18f7b55fd2d8c91f86c9e9cc42696da9c3e7bc4fffba1d3ef5a",
+    ),
 ];
 
 #[test]
@@ -1498,8 +1504,8 @@ fn latin_opt_in_manifest_holds_the_reviewed_catalog() {
         .filter(|f| f.style.ends_with("Variable"))
         .count();
     assert_eq!(
-        variable, 10,
-        "five families each contribute an upright and an italic variable file"
+        variable, 11,
+        "five families each contribute an upright and an italic variable file, and Figtree an upright one"
     );
 
     let default =
