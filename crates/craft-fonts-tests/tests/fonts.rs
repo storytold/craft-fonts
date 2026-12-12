@@ -14,6 +14,17 @@ fn bytes(f: &Font) -> Vec<u8> {
         .unwrap_or_else(|e| panic!("{}: {e}", f.file))
 }
 
+fn hex_digest(digest: &[u8]) -> String {
+    use std::fmt::Write as _;
+
+    digest
+        .iter()
+        .fold(String::with_capacity(digest.len() * 2), |mut hex, byte| {
+            let _ = write!(hex, "{byte:02x}");
+            hex
+        })
+}
+
 /// Every font in both the default and opt-in Latin manifests.
 fn all() -> impl Iterator<Item = &'static Font> {
     FONTS.iter().chain(LATIN_FONTS)
@@ -23,7 +34,7 @@ fn all() -> impl Iterator<Item = &'static Font> {
 fn every_file_matches_its_manifest_checksum() {
     for f in all() {
         let digest = Sha256::digest(bytes(f));
-        let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+        let hex = hex_digest(&digest);
         assert_eq!(
             hex, f.sha256,
             "{}: the file changed; update the manifest only after checking the new upstream source",
@@ -343,6 +354,21 @@ fn thai_fonts_cover_thai_text() {
 }
 
 #[test]
+fn lao_fonts_cover_lao_text() {
+    covers(
+        "Laoo",
+        concat!(
+            "ກຂຄງຈຊຍດຕຖທນບປຜຝພຟມຢຣລວສຫອຮໝໜ",
+            "ະັາຳິີຶືຸູົຼຽ",
+            "ເແໂໃໄໆ",
+            "່້໊໋໌ໍ",
+            "໐໑໒໓໔໕໖໗໘໙",
+            "ຯ",
+        ),
+    );
+}
+
+#[test]
 fn bengali_fonts_cover_bengali_text() {
     // Bengali: letters, vowel signs and virama, digits, danda.
     covers(
@@ -479,7 +505,7 @@ fn korean_fonts_cover_korean_ui_text() {
 }
 
 /// The Korean `Hang` face really covers all modern Hangul syllables and the 51 compatibility
-/// Jamo. These exact counts come from the pinned NanumGothic cmap, not from a sample string.
+/// Jamo. These exact counts come from the pinned `NanumGothic` cmap, not from a sample string.
 #[test]
 fn korean_fonts_cover_every_modern_syllable_and_compatibility_jamo() {
     let syllables = '\u{ac00}'..='\u{d7a3}';
@@ -704,7 +730,7 @@ fn devanagari_file_and_licence_match_hashes_and_sizes() {
         f.file
     );
     let digest = Sha256::digest(&data);
-    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+    let hex = hex_digest(&digest);
     assert_eq!(hex, DEVANAGARI_SHA256, "{}: font SHA-256", f.file);
 
     let licence = std::fs::read(craft_fonts_tests::repo_root().join(f.licence_file))
@@ -716,7 +742,7 @@ fn devanagari_file_and_licence_match_hashes_and_sizes() {
         f.licence_file
     );
     let digest = Sha256::digest(&licence);
-    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+    let hex = hex_digest(&digest);
     assert_eq!(
         hex, DEVANAGARI_LICENCE_SHA256,
         "{}: licence SHA-256",
@@ -790,9 +816,11 @@ fn devanagari_face_is_a_single_static_regular_face() {
 /// The observed failing sequence `फ़ा` (U+092B U+093C U+093E), the Hindi Camera Raw sample
 /// and the individual letter/mark pieces must all map to drawn outlines. This is glyph
 /// coverage, not proof of Devanagari shaping, conjunct formation or mark positioning; the
-/// PhotoCraft Camera Raw test exercises the real shaping path.
+/// `PhotoCraft` Camera Raw test exercises the real shaping path.
 #[test]
 fn devanagari_glyphs_and_hindi_sample_have_drawn_outlines() {
+    const HINDI_SAMPLE: &str = "हिन्दी भाषा क्षत्रिय श्री फ़ाइल फ़िल्टर";
+
     let f = face("Noto Sans Devanagari");
     let failing_sequence = "फ़ा";
     assert_eq!(
@@ -807,7 +835,6 @@ fn devanagari_glyphs_and_hindi_sample_have_drawn_outlines() {
         assert_face_glyph_outline(f, c);
     }
 
-    const HINDI_SAMPLE: &str = "हिन्दी भाषा क्षत्रिय श्री फ़ाइल फ़िल्टर";
     let data = bytes(f);
     let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
     assert!(
@@ -899,7 +926,7 @@ fn simplified_chinese_face_matches_its_hash_licence_and_size_ceiling() {
     let e = lxgw_entry();
     let data = bytes_from_entry(&e);
     let digest = Sha256::digest(&data);
-    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+    let hex = hex_digest(&digest);
     assert_eq!(
         hex, e.sha256,
         "{}: the file changed; update the opt-in manifest only after checking the new upstream source",
@@ -1049,8 +1076,8 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 51;
-const LATIN_FAMILY_COUNT: usize = 16;
+const LATIN_FACE_COUNT: usize = 57;
+const LATIN_FAMILY_COUNT: usize = 18;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
     "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a";
@@ -1366,6 +1393,42 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "fonts/nunito-sans/NunitoSans-Italic.ttf",
         "d9d5db18f3c11221a4fbb553cbc709391c1179964c7eaa4466ef43c78aa4492f",
     ),
+    (
+        "Noto Sans",
+        "Condensed SemiBold",
+        "fonts/noto-sans-condensed/NotoSans-CondensedSemiBold.ttf",
+        "b41ecd0838ecd17b706432a01c0d63f8bf977d851cc2cf37242324233edb9294",
+    ),
+    (
+        "Figtree",
+        "Regular",
+        "fonts/figtree/Figtree-Regular.ttf",
+        "448d74e778cc9774db27bd86cf451bba982b2e4dc348f610390eb6e3439cf6ca",
+    ),
+    (
+        "Figtree",
+        "Italic",
+        "fonts/figtree/Figtree-Italic.ttf",
+        "462e367f49de2d2b09b712be18a4026c66f196455388d904f1038e8d1c859e11",
+    ),
+    (
+        "Figtree",
+        "SemiBold",
+        "fonts/figtree/Figtree-SemiBold.ttf",
+        "35fc4508d627f8402a7d5ae91d842d1adb36846eea902c0a849642afecd0ac74",
+    ),
+    (
+        "Figtree",
+        "Bold",
+        "fonts/figtree/Figtree-Bold.ttf",
+        "71a35e2bd92a05427e2dc9897bab41f8a865800e148238007735b5934508198a",
+    ),
+    (
+        "Figtree",
+        "Variable",
+        "fonts/figtree/Figtree.ttf",
+        "c8d9e77bb970c18f7b55fd2d8c91f86c9e9cc42696da9c3e7bc4fffba1d3ef5a",
+    ),
 ];
 
 #[test]
@@ -1439,8 +1502,8 @@ fn latin_opt_in_manifest_holds_the_reviewed_catalog() {
         .filter(|f| f.style.ends_with("Variable"))
         .count();
     assert_eq!(
-        variable, 10,
-        "five families each contribute an upright and an italic variable file"
+        variable, 11,
+        "five families each contribute an upright and an italic variable file, and Figtree an upright one"
     );
 
     let default =
@@ -1474,7 +1537,7 @@ fn latin_inter_files_and_their_upstream_licence_match_their_hashes() {
         );
         let data = bytes_from_entry(e);
         let digest = Sha256::digest(&data);
-        let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+        let hex = hex_digest(&digest);
         assert_eq!(
             hex, e.sha256,
             "{}: the file changed; update the opt-in manifest only after checking the pinned upstream source",
@@ -1486,7 +1549,7 @@ fn latin_inter_files_and_their_upstream_licence_match_their_hashes() {
         .unwrap_or_else(|e| panic!("{INTER_LICENCE_FILE}: {e}"));
     assert_eq!(licence.len(), 4_380, "{INTER_LICENCE_FILE}: size");
     let digest = Sha256::digest(&licence);
-    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+    let hex = hex_digest(&digest);
     assert_eq!(hex, INTER_LICENCE_SHA256, "{INTER_LICENCE_FILE}: SHA-256");
     let text = String::from_utf8_lossy(&licence);
     assert!(
@@ -1682,7 +1745,9 @@ fn latin_variable_styles_are_variable_fonts() {
 /// Preserve every complete upstream copyright/licence text, not only the generic OFL terms.
 #[test]
 fn all_latin_licences_match_the_reviewed_upstream_catalog() {
-    // Hashes of the unchanged 76ba5a0496503c0e2841abd626295038cbe07cde licence blobs.
+    // Hashes of the unchanged 76ba5a0496503c0e2841abd626295038cbe07cde licence blobs, and of
+    // `OFL.txt` from the NotoSans-v2.015 release archive for Noto Sans Condensed, and Figtree's
+    // `OFL.txt` from erikdkennedy/figtree@032dfa7.
     let expected = [
         (
             "fonts/caladea/OFL.txt",
@@ -1691,6 +1756,10 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         (
             "fonts/carlito/OFL.txt",
             "58402f82a7c332a700294988fe7554fbb0a63a8d27ccc1ee3bbc640311990a00",
+        ),
+        (
+            "fonts/figtree/OFL.txt",
+            "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
         ),
         (
             "fonts/inter/OFL.txt",
@@ -1719,6 +1788,10 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         (
             "fonts/montserrat/OFL.txt",
             "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+        ),
+        (
+            "fonts/noto-sans-condensed/OFL.txt",
+            "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
         ),
         (
             "fonts/nunito-sans/OFL.txt",
@@ -1760,7 +1833,7 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         assert!(actual.contains(path), "missing licence {path}");
         let data = std::fs::read(craft_fonts_tests::repo_root().join(path)).unwrap();
         let digest = Sha256::digest(&data);
-        let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+        let hex = hex_digest(&digest);
         assert_eq!(hex, hash, "{path}: complete upstream licence changed");
     }
 }
