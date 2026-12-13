@@ -1088,8 +1088,8 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 58;
-const LATIN_FAMILY_COUNT: usize = 18;
+const LATIN_FACE_COUNT: usize = 95;
+const LATIN_FAMILY_COUNT: usize = 38;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
     "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a";
@@ -1447,6 +1447,228 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "fonts/figtree/Figtree.ttf",
         "c8d9e77bb970c18f7b55fd2d8c91f86c9e9cc42696da9c3e7bc4fffba1d3ef5a",
     ),
+    (
+        "Anton",
+        "Regular",
+        "fonts/anton/Anton-Regular.ttf",
+        "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    ),
+    (
+        "Bebas Neue",
+        "Regular",
+        "fonts/bebas-neue/BebasNeue-Regular.ttf",
+        "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+    ),
+    (
+        "Caveat",
+        "Variable",
+        "fonts/caveat/Caveat.ttf",
+        "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    ),
+    (
+        "Comfortaa",
+        "Variable",
+        "fonts/comfortaa/Comfortaa.ttf",
+        "0fc3f45dc48b614db9c39181502544b37217ecbf8bee2fb35886992bc96c5bd3",
+    ),
+    (
+        "Cormorant Garamond",
+        "Variable",
+        "fonts/cormorant-garamond/CormorantGaramond.ttf",
+        "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0",
+    ),
+    (
+        "Cormorant Garamond",
+        "Italic Variable",
+        "fonts/cormorant-garamond/CormorantGaramond-Italic.ttf",
+        "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d",
+    ),
+    (
+        "Exo 2",
+        "Variable",
+        "fonts/exo-2/Exo2.ttf",
+        "205a448676a2586f9c57c25f3d5c58ca8db7e6cf5edf7506783a010c6fe2bfb5",
+    ),
+    (
+        "Exo 2",
+        "Italic Variable",
+        "fonts/exo-2/Exo2-Italic.ttf",
+        "bad568cea9ed23d6ae4aea41ad3f7747752952aabdd85d7f01474af392a21b32",
+    ),
+    (
+        "Fira Sans",
+        "Regular",
+        "fonts/fira-sans/FiraSans-Regular.ttf",
+        "c29556a2719bf613ef3d5e070e40d903a8965d9c081beca1375dc1e6e0f93c23",
+    ),
+    (
+        "Fira Sans",
+        "Bold",
+        "fonts/fira-sans/FiraSans-Bold.ttf",
+        "a4d8e149ecdd4874a0726eb0af894488b3b31c423d6b0017c8f415ed1b795b45",
+    ),
+    (
+        "Fira Sans",
+        "Italic",
+        "fonts/fira-sans/FiraSans-Italic.ttf",
+        "a4204f9a8029c1c55daa5385ac95936f74abea3e232770f1fb2862a19d1dfa13",
+    ),
+    (
+        "Fira Sans",
+        "Bold Italic",
+        "fonts/fira-sans/FiraSans-BoldItalic.ttf",
+        "1b96c16db9819bcaa9d588068bb397bb6e977c4874965d3d50d789a1943757eb",
+    ),
+    (
+        "Golos Text",
+        "Variable",
+        "fonts/golos-text/GolosText.ttf",
+        "17bb58fb69aec2dfb047a2ebf52534023e9b688c97a6b7ac795b0a72912c2063",
+    ),
+    (
+        "Jost",
+        "Variable",
+        "fonts/jost/Jost.ttf",
+        "6343b70971000b04c5d401c96ae08ce371086135e999d5e1e1413039c0213076",
+    ),
+    (
+        "Jost",
+        "Italic Variable",
+        "fonts/jost/Jost-Italic.ttf",
+        "15a6f7e3e11f9e8e338a583a6fe03e8f6b1d9ce877efa3fe579282b6c1cb15fe",
+    ),
+    (
+        "Lora",
+        "Variable",
+        "fonts/lora/Lora.ttf",
+        "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7",
+    ),
+    (
+        "Lora",
+        "Italic Variable",
+        "fonts/lora/Lora-Italic.ttf",
+        "22d8d8854b53807aa664ca34f2031a9ed57a1d0dea296b8b96cdd3aad937a2b3",
+    ),
+    (
+        "Manrope",
+        "Variable",
+        "fonts/manrope/Manrope.ttf",
+        "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+    ),
+    (
+        "Oswald",
+        "Variable",
+        "fonts/oswald/Oswald.ttf",
+        "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817",
+    ),
+    (
+        "Pacifico",
+        "Regular",
+        "fonts/pacifico/Pacifico-Regular.ttf",
+        "5b6c0d5334a7bf77dea52b975c5a0c408878c0f7115ed5b6fb151f634b7bf701",
+    ),
+    (
+        "PT Sans",
+        "Regular",
+        "fonts/pt-sans/PTSans-Regular.ttf",
+        "9cc831490532009bae2b3ce0d39c62adfc889060beb421593bfd9d2396d0f10a",
+    ),
+    (
+        "PT Sans",
+        "Bold",
+        "fonts/pt-sans/PTSans-Bold.ttf",
+        "3128bd5ecf01816e59a23d54c57a7a6b14615b07db53ff277c77376010265b05",
+    ),
+    (
+        "PT Sans",
+        "Italic",
+        "fonts/pt-sans/PTSans-Italic.ttf",
+        "5a90fe2d0cd798700935240580bdcc12c0ffc9102c0c7163b3418e13bc21debd",
+    ),
+    (
+        "PT Sans",
+        "Bold Italic",
+        "fonts/pt-sans/PTSans-BoldItalic.ttf",
+        "81ac221cdd02bccfa679c74adb122478e9d092e65a722e31ca11469961483785",
+    ),
+    (
+        "PT Sans Narrow",
+        "Regular",
+        "fonts/pt-sans-narrow/PTSansNarrow-Regular.ttf",
+        "4102edda03059163771869d258df54ac8563c408fa6e9ef75b2ddc85eabea6f4",
+    ),
+    (
+        "PT Sans Narrow",
+        "Bold",
+        "fonts/pt-sans-narrow/PTSansNarrow-Bold.ttf",
+        "e69d83bcf5bd647892b4e2b22f5098dabd55c989413513197722fc156fb9f00e",
+    ),
+    (
+        "PT Serif",
+        "Regular",
+        "fonts/pt-serif/PTSerif-Regular.ttf",
+        "a4951fade06ff8f09b7673aa81ffb65a8cd409e24d3289a6dc670bc4dda2557a",
+    ),
+    (
+        "PT Serif",
+        "Bold",
+        "fonts/pt-serif/PTSerif-Bold.ttf",
+        "038ba7336bd7ea14f12ad155bed51a4345cac5153275d521dec3ba04021c526e",
+    ),
+    (
+        "PT Serif",
+        "Italic",
+        "fonts/pt-serif/PTSerif-Italic.ttf",
+        "f57e95ff9dc85691a3b2e193f2028db36f6663939a46c0fc4f286d618b80b7ce",
+    ),
+    (
+        "PT Serif",
+        "Bold Italic",
+        "fonts/pt-serif/PTSerif-BoldItalic.ttf",
+        "f003788ba08981eb0988b3557a6f224a53dab49c20e283e8b74d5af3c466f8be",
+    ),
+    (
+        "Raleway",
+        "Variable",
+        "fonts/raleway/Raleway.ttf",
+        "8bbcc3eb8275c388f4bcd998832f8a4b943eadbaf6a595205312774b5951aefb",
+    ),
+    (
+        "Raleway",
+        "Italic Variable",
+        "fonts/raleway/Raleway-Italic.ttf",
+        "96629caf2202183fab46c70237055a7d67e6a5400b85413d45a77ed6f2a0770c",
+    ),
+    (
+        "Roboto Condensed",
+        "Variable",
+        "fonts/roboto-condensed/RobotoCondensed.ttf",
+        "dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0",
+    ),
+    (
+        "Roboto Condensed",
+        "Italic Variable",
+        "fonts/roboto-condensed/RobotoCondensed-Italic.ttf",
+        "78f643b1923008b00dfc9b371a2ecd4d80a017722925f1a3fac9940be56d1b7d",
+    ),
+    (
+        "Rubik",
+        "Variable",
+        "fonts/rubik/Rubik.ttf",
+        "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88",
+    ),
+    (
+        "Rubik",
+        "Italic Variable",
+        "fonts/rubik/Rubik-Italic.ttf",
+        "08c6c4018a5ada8b517407b46897e46cf6ebb106853fbd3e89addb51d3b59c62",
+    ),
+    (
+        "Unbounded",
+        "Variable",
+        "fonts/unbounded/Unbounded.ttf",
+        "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f",
+    ),
 ];
 
 #[test]
@@ -1520,8 +1742,8 @@ fn latin_opt_in_manifest_holds_the_reviewed_catalog() {
         .filter(|f| f.style.ends_with("Variable"))
         .count();
     assert_eq!(
-        variable, 11,
-        "five families each contribute an upright and an italic variable file, and Figtree an upright one"
+        variable, 31,
+        "the variable files: upright and italic of five of the first families, Figtree upright, and twenty from the second set"
     );
 
     let default =
@@ -1715,7 +1937,8 @@ fn latin_glyphs_have_outlines() {
 /// in `U+1EA0..=U+1EF9`; the other 44 are the Latin-1 vowels and `Ă ă Đ đ Ĩ ĩ Ũ ũ Ơ ơ Ư ư`.
 ///
 /// `fonts/latin-manifest.txt` is a Latin presentation catalog, not a Vietnamese promise: most faces
-/// cover every letter here, but Caladea, Poppins and Figtree do not (see `VIETNAMESE_NFC_GAPS`).
+/// cover every letter here, but Caladea, Poppins, Figtree and several display and Cyrillic-first
+/// families do not (see `VIETNAMESE_NFC_GAPS`).
 /// Keep that distinction explicit rather than claiming full-catalog coverage.
 const VIETNAMESE_NFC: &str = concat!(
     "ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝ",
@@ -1755,6 +1978,37 @@ const VIETNAMESE_FIGTREE_GAP: &str = concat!(
     "ỴỵỶỷỸỹ",
 );
 
+/// The 92 letters Bebas Neue, Jost, Rubik lack (exact set, pinned like the gaps above).
+const VIETNAMESE_GAP_BEBAS_NEUE_JOST_RUBIK: &str = concat!(
+    "ƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹ",
+    "ẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗ",
+    "ỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỴỵỶỷ",
+    "Ỹỹ",
+);
+
+/// The 80 letters Caveat lack (exact set, pinned like the gaps above).
+const VIETNAMESE_GAP_CAVEAT: &str = concat!(
+    "ƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẺẻ",
+    "ẾếỀềỂểỄễỆệỈỉỎỏỐốỒồỔổỖỗỘộỚớỜờỞở",
+    "ỠỡỢợỦủỨứỪừỬửỮữỰựỴỵỶỷ",
+);
+
+/// The 96 letters Golos Text lack (exact set, pinned like the gaps above).
+const VIETNAMESE_GAP_GOLOS_TEXT: &str = concat!(
+    "ĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵ",
+    "ẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồ",
+    "ỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰự",
+    "ỴỵỶỷỸỹ",
+);
+
+/// The 98 letters PT Sans, PT Sans Narrow, PT Serif lack (exact set, pinned like the gaps above).
+const VIETNAMESE_GAP_PT_SANS_PT_SANS_NARROW_PT_SERIF: &str = concat!(
+    "ĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵ",
+    "ẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồ",
+    "ỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰự",
+    "ỲỳỴỵỶỷỸỹ",
+);
+
 /// The exact Vietnamese letters each family lacks; every unlisted family covers all of
 /// `VIETNAMESE_NFC`. A new face of a family that is not listed here must cover every letter, or
 /// its gap must be documented here.
@@ -1762,6 +2016,17 @@ const VIETNAMESE_NFC_GAPS: &[(&str, &str)] = &[
     ("Caladea", VIETNAMESE_CALADEA_POPPINS_GAP),
     ("Poppins", VIETNAMESE_CALADEA_POPPINS_GAP),
     ("Figtree", VIETNAMESE_FIGTREE_GAP),
+    ("Bebas Neue", VIETNAMESE_GAP_BEBAS_NEUE_JOST_RUBIK),
+    ("Caveat", VIETNAMESE_GAP_CAVEAT),
+    ("Golos Text", VIETNAMESE_GAP_GOLOS_TEXT),
+    ("Jost", VIETNAMESE_GAP_BEBAS_NEUE_JOST_RUBIK),
+    ("PT Sans", VIETNAMESE_GAP_PT_SANS_PT_SANS_NARROW_PT_SERIF),
+    (
+        "PT Sans Narrow",
+        VIETNAMESE_GAP_PT_SANS_PT_SANS_NARROW_PT_SERIF,
+    ),
+    ("PT Serif", VIETNAMESE_GAP_PT_SANS_PT_SANS_NARROW_PT_SERIF),
+    ("Rubik", VIETNAMESE_GAP_BEBAS_NEUE_JOST_RUBIK),
 ];
 
 #[test]
@@ -1865,7 +2130,21 @@ fn latin_vietnamese_glyphs_have_outlines() {
 const VIETNAMESE_DONG: char = '\u{20AB}';
 
 /// The families none of whose faces has the dong sign. Every other family must draw it.
-const DONG_SIGN_GAP_FAMILIES: &[&str] = &["Caladea", "Playfair Display", "Poppins", "Figtree"];
+const DONG_SIGN_GAP_FAMILIES: &[&str] = &[
+    "Caladea",
+    "Playfair Display",
+    "Poppins",
+    "Figtree",
+    "Bebas Neue",
+    "Caveat",
+    "Golos Text",
+    "Jost",
+    "Lora",
+    "PT Sans",
+    "PT Sans Narrow",
+    "PT Serif",
+    "Rubik",
+];
 
 #[test]
 fn latin_dong_sign_is_drawn_or_documented_per_family() {
@@ -1935,6 +2214,37 @@ const VIETNAMESE_NFD_MARK_GAPS: &[(&str, &[char])] = &[
     ("Open Sans", &['\u{031B}']),
     ("Roboto", &['\u{0302}', '\u{0306}', '\u{031B}']),
     ("Playfair Display", &['\u{031B}']),
+    ("Bebas Neue", &['\u{0309}', '\u{031B}', '\u{0323}']),
+    ("Caveat", &['\u{0309}', '\u{031B}']),
+    ("Golos Text", &['\u{0309}', '\u{031B}', '\u{0323}']),
+    ("Jost", &['\u{0309}', '\u{031B}', '\u{0323}']),
+    (
+        "Manrope",
+        &[
+            '\u{0300}', '\u{0301}', '\u{0302}', '\u{0303}', '\u{0306}', '\u{0309}', '\u{031B}',
+            '\u{0323}',
+        ],
+    ),
+    (
+        "PT Sans",
+        &[
+            '\u{0300}', '\u{0302}', '\u{0303}', '\u{0306}', '\u{0309}', '\u{031B}', '\u{0323}',
+        ],
+    ),
+    (
+        "PT Sans Narrow",
+        &[
+            '\u{0300}', '\u{0302}', '\u{0303}', '\u{0306}', '\u{0309}', '\u{031B}', '\u{0323}',
+        ],
+    ),
+    (
+        "PT Serif",
+        &[
+            '\u{0300}', '\u{0302}', '\u{0303}', '\u{0306}', '\u{0309}', '\u{031B}', '\u{0323}',
+        ],
+    ),
+    ("Roboto Condensed", &['\u{0302}', '\u{0306}', '\u{031B}']),
+    ("Rubik", &['\u{0309}', '\u{031B}', '\u{0323}']),
     (
         "Poppins",
         &[
@@ -2107,6 +2417,86 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         (
             "fonts/source-serif-4/OFL.txt",
             "75784a295293a8992f5a8d99210566e0064a012e6dab6731305e3787f15896c7",
+        ),
+        (
+            "fonts/anton/OFL.txt",
+            "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+        ),
+        (
+            "fonts/bebas-neue/OFL.txt",
+            "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341",
+        ),
+        (
+            "fonts/caveat/OFL.txt",
+            "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+        ),
+        (
+            "fonts/comfortaa/OFL.txt",
+            "bc85bae0b512b799bbfb2b916e4d0a34cfd963d09778cd783e248b479e67760a",
+        ),
+        (
+            "fonts/cormorant-garamond/OFL.txt",
+            "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+        ),
+        (
+            "fonts/exo-2/OFL.txt",
+            "7f95a8eeecc6904ffc81cd10cc8ebc7fcee72a67922924bf45f02dff03b88127",
+        ),
+        (
+            "fonts/fira-sans/OFL.txt",
+            "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd",
+        ),
+        (
+            "fonts/golos-text/OFL.txt",
+            "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
+        ),
+        (
+            "fonts/jost/OFL.txt",
+            "1af3438a4d5f0ed2bdbc5751a5a67ebf6d537334161184b7fbb68503ef0ea0c5",
+        ),
+        (
+            "fonts/lora/OFL.txt",
+            "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+        ),
+        (
+            "fonts/manrope/OFL.txt",
+            "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+        ),
+        (
+            "fonts/oswald/OFL.txt",
+            "0fd731a904b729a4e02eaf5e8ebd06783edd9abe400e8882760160230675b652",
+        ),
+        (
+            "fonts/pacifico/OFL.txt",
+            "a47e5daeda73568969395c656823102678f2eefb0d7d7ecb47aac4cc17e42204",
+        ),
+        (
+            "fonts/pt-sans/OFL.txt",
+            "2758cf7a872827f39661cf8cc24188113c030447aefb5ca7145993650076ca8c",
+        ),
+        (
+            "fonts/pt-sans-narrow/OFL.txt",
+            "2758cf7a872827f39661cf8cc24188113c030447aefb5ca7145993650076ca8c",
+        ),
+        (
+            "fonts/pt-serif/OFL.txt",
+            "ddf311c28ddf5a5ad9747649837346b67bed9d356789c3072bb27dbce49e514d",
+        ),
+        (
+            "fonts/raleway/OFL.txt",
+            "7e946cf1171784d1015279e7dc35f827957a6b5d1f1f659ae0c98e5f5e37ed9b",
+        ),
+        (
+            "fonts/roboto-condensed/OFL.txt",
+            "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6",
+        ),
+        (
+            "fonts/rubik/OFL.txt",
+            "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
+        ),
+        (
+            "fonts/unbounded/OFL.txt",
+            "31e5d4e83955e7103c34570dd49b0570ef490800bd65b42923c0dd02445263b3",
         ),
     ];
     let actual: std::collections::BTreeSet<_> =

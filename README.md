@@ -22,7 +22,7 @@ This library is meant to have the following:
 |---|---|
 | `fonts/` | The font files, one directory per family, each with its licence. |
 | `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source. |
-| `fonts/latin-manifest.txt` | Opt-in Latin presentation catalog, same eight-field format: 18 families and 58 faces (about 20.6 MiB). Not in the default `FONTS` or `embed` payload. |
+| `fonts/latin-manifest.txt` | Opt-in Latin presentation catalog, same eight-field format: 38 families and 95 faces (about 33.7 MiB). Not in the default `FONTS` or `embed` payload. |
 | `fonts/simplified-chinese-manifest.txt` | Opt-in native-only Simplified Chinese row, same eight-field format. Not in `FONTS` or the embed payload. |
 | `ATTRIBUTION.md` | Authors, pinned sources and licences. |
 | `crates/craft-fonts` | Rust: the default and opt-in Latin manifests as static tables, finding a checkout (`CRAFT_FONTS_DIR`), loading them, and `embed` / `embed-latin` features that compile the fonts in. |
@@ -61,7 +61,7 @@ This library is meant to have the following:
 
 These are not part of the default `FONTS` table or `embed` payload. Apps opt in by reading the
 second manifest in their own `build.rs` (see [`docs/integration.md`](docs/integration.md)).
-The central catalog is 18 families, 58 faces, about 20.6 MiB (21,566,012 bytes of font files).
+The central catalog is 38 families, 95 faces, about 33.7 MiB (35,314,972 bytes of font files).
 "Variable" means one variable-font file (weight axis, some also width or optical size) per
 upright/italic.
 
