@@ -150,11 +150,15 @@ pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
 }
 
 /// Whether `path` starts with `fonts/`, names something in it and has no root, prefix or `..`
-/// component, so joining it to the repository root stays in the fonts folder.
+/// component, so joining it to the repository root stays in the fonts folder. A name ending in a
+/// dot or a space is refused too: Windows drops those when it opens a path, so `.. ` is `..` there.
 fn under_fonts(path: &str) -> bool {
     use std::path::{Component, Path};
     let parts: Vec<Component<'_>> = Path::new(path).components().collect();
     parts.len() > 1
         && parts.first() == Some(&Component::Normal(std::ffi::OsStr::new("fonts")))
-        && parts.iter().all(|c| matches!(c, Component::Normal(_)))
+        && parts.iter().all(|c| match c {
+            Component::Normal(name) => name.to_str().is_some_and(|n| !n.ends_with(['.', ' '])),
+            _ => false,
+        })
 }

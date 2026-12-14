@@ -223,6 +223,9 @@ mod tests {
             "/etc/passwd",
             "../a.ttf",
             "src/lib.rs",
+            "fonts/.. /.. /secret.txt",
+            "fonts/.. ./a.ttf",
+            "fonts/a/A.ttf.",
         ] {
             assert_eq!(
                 parse_manifest(&line(file, "fonts/a/OFL.txt")),
