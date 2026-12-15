@@ -1696,10 +1696,9 @@ fn latin_glyphs_have_outlines() {
 /// The 134 precomposed (NFC) Vietnamese letters: 67 lower-case and 67 upper-case. 90 of them sit
 /// in `U+1EA0..=U+1EF9`; the other 44 are the Latin-1 vowels and `Ă ă Đ đ Ĩ ĩ Ũ ũ Ơ ơ Ư ư`.
 ///
-/// `fonts/latin-manifest.txt` is a Latin presentation catalog, not a Vietnamese promise: 44 of its
-/// 51 faces cover every letter here, while the four Caladea and three Poppins faces cover only 46
-/// (see `VIETNAMESE_CALADEA_POPPINS_GAP`). Keep that distinction explicit rather than claiming
-/// full-catalog coverage.
+/// `fonts/latin-manifest.txt` is a Latin presentation catalog, not a Vietnamese promise: most faces
+/// cover every letter here, but Caladea, Poppins and Figtree do not (see `VIETNAMESE_NFC_GAPS`).
+/// Keep that distinction explicit rather than claiming full-catalog coverage.
 const VIETNAMESE_NFC: &str = concat!(
     "ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝ",
     "àáâãèéêìíòóôõùúý",
@@ -1713,9 +1712,9 @@ const VIETNAMESE_NFC: &str = concat!(
 );
 
 /// The 88 letters Caladea and Poppins lack: the four horn vowels `Ơ ơ Ư ư` and 84 of the 90
-/// `U+1EA0..=U+1EF9` letters (they carry only `Ẽ ẽ Ỳ ỳ Ỹ ỹ`). Those seven faces cannot set
-/// Vietnamese text without tofu; every other Latin face covers all of `VIETNAMESE_NFC`. The exact
-/// set is pinned so a replaced upstream file cannot silently change the documented gap.
+/// `U+1EA0..=U+1EF9` letters (they carry only `Ẽ ẽ Ỳ ỳ Ỹ ỹ`). Those faces cannot set Vietnamese
+/// text without tofu. The exact set is pinned so a replaced upstream file cannot silently change
+/// the documented gap.
 const VIETNAMESE_CALADEA_POPPINS_GAP: &str = concat!(
     "ƠơƯư",
     "ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặ",
@@ -1725,6 +1724,27 @@ const VIETNAMESE_CALADEA_POPPINS_GAP: &str = concat!(
     "ỤụỦủỨứỪừỬửỮữỰự",
     "ỴỵỶỷ",
 );
+
+/// The 96 letters Figtree lacks: the 88 above plus `Ĩ ĩ Ũ ũ Ẽ ẽ Ỹ ỹ`. It carries only `Ỳ ỳ` of
+/// the `U+1EA0..=U+1EF9` letters. Every Figtree face has the same gap.
+const VIETNAMESE_FIGTREE_GAP: &str = concat!(
+    "ĨĩŨũƠơƯư",
+    "ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặ",
+    "ẸẹẺẻẼẽẾếỀềỂểỄễỆệ",
+    "ỈỉỊị",
+    "ỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợ",
+    "ỤụỦủỨứỪừỬửỮữỰự",
+    "ỴỵỶỷỸỹ",
+);
+
+/// The exact Vietnamese letters each family lacks; every unlisted family covers all of
+/// `VIETNAMESE_NFC`. A new face of a family that is not listed here must cover every letter, or
+/// its gap must be documented here.
+const VIETNAMESE_NFC_GAPS: &[(&str, &str)] = &[
+    ("Caladea", VIETNAMESE_CALADEA_POPPINS_GAP),
+    ("Poppins", VIETNAMESE_CALADEA_POPPINS_GAP),
+    ("Figtree", VIETNAMESE_FIGTREE_GAP),
+];
 
 #[test]
 fn latin_manifest_fonts_cover_vietnamese_glyphs() {
@@ -1749,11 +1769,14 @@ fn latin_manifest_fonts_cover_vietnamese_glyphs() {
         "67 lower-case plus 67 upper-case letters"
     );
     assert_eq!(VIETNAMESE_CALADEA_POPPINS_GAP.chars().count(), 88);
-    for c in VIETNAMESE_CALADEA_POPPINS_GAP.chars() {
-        assert!(
-            VIETNAMESE_NFC.contains(c),
-            "the documented gap must be a subset of the Vietnamese letters"
-        );
+    assert_eq!(VIETNAMESE_FIGTREE_GAP.chars().count(), 96);
+    for (family, gap) in VIETNAMESE_NFC_GAPS {
+        for c in gap.chars() {
+            assert!(
+                VIETNAMESE_NFC.contains(c),
+                "{family}: the documented gap must be a subset of the Vietnamese letters"
+            );
+        }
     }
 
     assert_eq!(LATIN_FONTS.len(), LATIN_FACE_COUNT);
@@ -1765,21 +1788,16 @@ fn latin_manifest_fonts_cover_vietnamese_glyphs() {
             .chars()
             .filter(|c| charmap.map(*c).is_none())
             .collect();
-        if matches!(f.family, "Caladea" | "Poppins") {
-            assert_eq!(
-                missing, VIETNAMESE_CALADEA_POPPINS_GAP,
-                "{} {}: the documented Vietnamese gap changed; re-check the upstream file and \
-                 update the comment and PR text with the new coverage",
-                f.family, f.style
-            );
-        } else {
-            assert!(
-                missing.is_empty(),
-                "{} {} has no glyph for {missing:?}",
-                f.family,
-                f.style
-            );
-        }
+        let expected = VIETNAMESE_NFC_GAPS
+            .iter()
+            .find(|(family, _)| *family == f.family)
+            .map_or("", |(_, gap)| *gap);
+        assert_eq!(
+            missing, expected,
+            "{} {}: the Vietnamese gap differs from the documented one; re-check the upstream \
+             file, or document the new face in VIETNAMESE_NFC_GAPS",
+            f.family, f.style
+        );
     }
 }
 
@@ -1791,7 +1809,7 @@ fn latin_vietnamese_glyphs_have_outlines() {
         let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
         let charmap = font.charmap();
         for c in VIETNAMESE_NFC.chars() {
-            // Caladea and Poppins lack most letters; the coverage test above documents those.
+            // Some families lack letters; the coverage test above documents those.
             if charmap.map(c).is_some() {
                 assert_glyph_outline(&font, f.file, c);
             }
@@ -1802,8 +1820,8 @@ fn latin_vietnamese_glyphs_have_outlines() {
 /// The combining marks a decomposed (NFD) Vietnamese string uses: the five tone marks
 /// `U+0300 U+0301 U+0303 U+0309 U+0323` plus the three marks that decompose `Ă Â Ê Ô Ơ Ư`
 /// (`U+0302 U+0306 U+031B`). Precomposed NFC text, which is what the catalog promises, needs none
-/// of them, but imported, copy-pasted or legacy NFD text does. Only 34 of the 51 faces carry all
-/// eight; the exceptions are listed exactly below so NFD behaviour stays known.
+/// of them, but imported, copy-pasted or legacy NFD text does. Some families lack some of the eight; they are
+/// listed exactly below so NFD behaviour stays known.
 const VIETNAMESE_NFD_MARKS: [char; 8] = [
     '\u{0300}', // combining grave accent
     '\u{0301}', // combining acute accent
@@ -1815,9 +1833,10 @@ const VIETNAMESE_NFD_MARKS: [char; 8] = [
     '\u{0323}', // combining dot below
 ];
 
-/// The exact NFD marks each family omits; every unlisted family carries all eight. Carlito keeps
-/// only the horn, Caladea and Poppins are the least complete, and Open Sans, Roboto and Playfair
-/// Display drop the horn that `Ơ`/`Ư` need when text arrives decomposed.
+/// The exact NFD marks each family omits; every unlisted family carries all eight. Poppins carries
+/// none of the eight and Carlito only the horn; Caladea and Figtree lack the hook above, the horn
+/// and the dot below; Roboto lacks the circumflex, breve and horn; Open Sans and Playfair Display
+/// lack only the horn that `Ơ`/`Ư` need when text arrives decomposed.
 const VIETNAMESE_NFD_MARK_GAPS: &[(&str, &[char])] = &[
     (
         "Carlito",
@@ -1826,6 +1845,7 @@ const VIETNAMESE_NFD_MARK_GAPS: &[(&str, &[char])] = &[
         ],
     ),
     ("Caladea", &['\u{0309}', '\u{031B}', '\u{0323}']),
+    ("Figtree", &['\u{0309}', '\u{031B}', '\u{0323}']),
     ("Open Sans", &['\u{031B}']),
     ("Roboto", &['\u{0302}', '\u{0306}', '\u{031B}']),
     ("Playfair Display", &['\u{031B}']),
