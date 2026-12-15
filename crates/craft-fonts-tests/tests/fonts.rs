@@ -1820,8 +1820,8 @@ fn latin_vietnamese_glyphs_have_outlines() {
 /// The combining marks a decomposed (NFD) Vietnamese string uses: the five tone marks
 /// `U+0300 U+0301 U+0303 U+0309 U+0323` plus the three marks that decompose `Ă Â Ê Ô Ơ Ư`
 /// (`U+0302 U+0306 U+031B`). Precomposed NFC text, which is what the catalog promises, needs none
-/// of them, but imported, copy-pasted or legacy NFD text does. Some families lack some of the eight; they are
-/// listed exactly below so NFD behaviour stays known.
+/// of them, but imported, copy-pasted or legacy NFD text does. Some families lack some of the
+/// eight; they are listed exactly below so NFD behaviour stays known.
 const VIETNAMESE_NFD_MARKS: [char; 8] = [
     '\u{0300}', // combining grave accent
     '\u{0301}', // combining acute accent
