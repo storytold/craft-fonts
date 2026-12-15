@@ -328,6 +328,18 @@ fn simplified_chinese_fonts_cover_chinese_text() {
 }
 
 #[test]
+fn traditional_chinese_fonts_cover_chinese_text() {
+    covers(
+        "Hant",
+        concat!(
+            "中文繁體字檔案編輯檢視視窗說明新建開啟儲存關閉復原重做複製貼上刪除選取圖層頁面樣式顏色匯出列印設定",
+            "，。、：；？！（）《》「」『』…",
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+        ),
+    );
+}
+
+#[test]
 fn arabic_fonts_cover_arabic_text() {
     covers(
         "Arab",
