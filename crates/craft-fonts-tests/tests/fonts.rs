@@ -1842,6 +1842,49 @@ fn latin_vietnamese_glyphs_have_outlines() {
     }
 }
 
+/// The Vietnamese dong sign. It is a currency symbol, not a letter, so it stays out of
+/// `VIETNAMESE_NFC` and gets its own check.
+const VIETNAMESE_DONG: char = '\u{20AB}';
+
+/// The families none of whose faces has the dong sign. Every other family must draw it.
+const DONG_SIGN_GAP_FAMILIES: &[&str] = &["Caladea", "Playfair Display", "Poppins", "Figtree"];
+
+#[test]
+fn latin_dong_sign_is_drawn_or_documented_per_family() {
+    for f in LATIN_FONTS {
+        let data = bytes(f);
+        let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+        let cmap = font
+            .cmap()
+            .unwrap_or_else(|e| panic!("{}: no cmap: {e}", f.file));
+        // The raw table also shows a mapping to `.notdef`, which `Charmap::map` reports as none.
+        let raw = cmap.map_codepoint(VIETNAMESE_DONG);
+        assert_ne!(
+            raw,
+            Some(skrifa::GlyphId::NOTDEF),
+            "{} {}: the dong sign maps to .notdef",
+            f.family,
+            f.style
+        );
+        if DONG_SIGN_GAP_FAMILIES.contains(&f.family) {
+            assert!(
+                raw.is_none() && font.charmap().map(VIETNAMESE_DONG).is_none(),
+                "{} {}: the documented dong sign gap changed; re-check the upstream file",
+                f.family,
+                f.style
+            );
+        } else {
+            assert!(
+                raw.is_some(),
+                "{} {} has no dong sign; document the family in DONG_SIGN_GAP_FAMILIES",
+                f.family,
+                f.style
+            );
+            assert_glyph_outline(&font, f.file, VIETNAMESE_DONG);
+        }
+    }
+}
+
 /// The combining marks a decomposed (NFD) Vietnamese string uses: the five tone marks
 /// `U+0300 U+0301 U+0303 U+0309 U+0323` plus the three marks that decompose `Ă Â Ê Ô Ơ Ư`
 /// (`U+0302 U+0306 U+031B`). Precomposed NFC text, which is what the catalog promises, needs none
