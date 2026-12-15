@@ -1801,18 +1801,43 @@ fn latin_manifest_fonts_cover_vietnamese_glyphs() {
     }
 }
 
-/// A cmap entry is not coverage: every Vietnamese letter a face claims must draw an outline.
+/// A cmap entry is not coverage: every Vietnamese letter a face claims must map to a real glyph
+/// (not `.notdef`, which draws the missing-glyph box), draw an outline, and not share its glyph
+/// with another Vietnamese letter.
 #[test]
 fn latin_vietnamese_glyphs_have_outlines() {
     for f in LATIN_FONTS {
         let data = bytes(f);
         let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+        // `Charmap::map` hides a `.notdef` mapping as "unmapped", so read the raw cmap table to
+        // see a letter that is mapped to glyph 0.
+        let cmap = font
+            .cmap()
+            .unwrap_or_else(|e| panic!("{}: no cmap: {e}", f.file));
+        for c in VIETNAMESE_NFC.chars() {
+            assert_ne!(
+                cmap.map_codepoint(c),
+                Some(skrifa::GlyphId::NOTDEF),
+                "{} {}: {c:?} maps to .notdef",
+                f.family,
+                f.style
+            );
+        }
         let charmap = font.charmap();
+        let mut owner: std::collections::BTreeMap<skrifa::GlyphId, char> =
+            std::collections::BTreeMap::new();
         for c in VIETNAMESE_NFC.chars() {
             // Some families lack letters; the coverage test above documents those.
-            if charmap.map(c).is_some() {
-                assert_glyph_outline(&font, f.file, c);
+            let Some(gid) = charmap.map(c) else { continue };
+            if let Some(first) = owner.insert(gid, c) {
+                panic!(
+                    "{} {}: {first:?} and {c:?} share glyph id {}",
+                    f.family,
+                    f.style,
+                    gid.to_u32()
+                );
             }
+            assert_glyph_outline(&font, f.file, c);
         }
     }
 }
