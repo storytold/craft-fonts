@@ -328,6 +328,18 @@ fn simplified_chinese_fonts_cover_chinese_text() {
 }
 
 #[test]
+fn traditional_chinese_fonts_cover_chinese_text() {
+    covers(
+        "Hant",
+        concat!(
+            "中文繁體字檔案編輯檢視視窗說明新建開啟儲存關閉復原重做複製貼上刪除選取圖層頁面樣式顏色匯出列印設定",
+            "，。、：；？！（）《》「」『』…",
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+        ),
+    );
+}
+
+#[test]
 fn arabic_fonts_cover_arabic_text() {
     covers(
         "Arab",
@@ -1076,7 +1088,7 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 57;
+const LATIN_FACE_COUNT: usize = 58;
 const LATIN_FAMILY_COUNT: usize = 18;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
@@ -1395,6 +1407,12 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
     ),
     (
         "Noto Sans",
+        "Regular",
+        "fonts/noto-sans/NotoSans-Regular.ttf",
+        "f3961a9cde016d41a4879aecda1474d3a36d6bf54fa0e4643de029cc2248b0e8",
+    ),
+    (
+        "Noto Sans",
         "Condensed SemiBold",
         "fonts/noto-sans-condensed/NotoSans-CondensedSemiBold.ttf",
         "b41ecd0838ecd17b706432a01c0d63f8bf977d851cc2cf37242324233edb9294",
@@ -1693,6 +1711,271 @@ fn latin_glyphs_have_outlines() {
     }
 }
 
+/// The 134 precomposed (NFC) Vietnamese letters: 67 lower-case and 67 upper-case. 90 of them sit
+/// in `U+1EA0..=U+1EF9`; the other 44 are the Latin-1 vowels and `Ă ă Đ đ Ĩ ĩ Ũ ũ Ơ ơ Ư ư`.
+///
+/// `fonts/latin-manifest.txt` is a Latin presentation catalog, not a Vietnamese promise: most faces
+/// cover every letter here, but Caladea, Poppins and Figtree do not (see `VIETNAMESE_NFC_GAPS`).
+/// Keep that distinction explicit rather than claiming full-catalog coverage.
+const VIETNAMESE_NFC: &str = concat!(
+    "ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝ",
+    "àáâãèéêìíòóôõùúý",
+    "ĂăĐđĨĩŨũƠơƯư",
+    "ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặ",
+    "ẸẹẺẻẼẽẾếỀềỂểỄễỆệ",
+    "ỈỉỊị",
+    "ỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợ",
+    "ỤụỦủỨứỪừỬửỮữỰự",
+    "ỲỳỴỵỶỷỸỹ",
+);
+
+/// The 88 letters Caladea and Poppins lack: the four horn vowels `Ơ ơ Ư ư` and 84 of the 90
+/// `U+1EA0..=U+1EF9` letters (they carry only `Ẽ ẽ Ỳ ỳ Ỹ ỹ`). Those faces cannot set Vietnamese
+/// text without tofu. The exact set is pinned so a replaced upstream file cannot silently change
+/// the documented gap.
+const VIETNAMESE_CALADEA_POPPINS_GAP: &str = concat!(
+    "ƠơƯư",
+    "ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặ",
+    "ẸẹẺẻẾếỀềỂểỄễỆệ",
+    "ỈỉỊị",
+    "ỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợ",
+    "ỤụỦủỨứỪừỬửỮữỰự",
+    "ỴỵỶỷ",
+);
+
+/// The 96 letters Figtree lacks: the 88 above plus `Ĩ ĩ Ũ ũ Ẽ ẽ Ỹ ỹ`. It carries only `Ỳ ỳ` of
+/// the `U+1EA0..=U+1EF9` letters. Every Figtree face has the same gap.
+const VIETNAMESE_FIGTREE_GAP: &str = concat!(
+    "ĨĩŨũƠơƯư",
+    "ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặ",
+    "ẸẹẺẻẼẽẾếỀềỂểỄễỆệ",
+    "ỈỉỊị",
+    "ỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợ",
+    "ỤụỦủỨứỪừỬửỮữỰự",
+    "ỴỵỶỷỸỹ",
+);
+
+/// The exact Vietnamese letters each family lacks; every unlisted family covers all of
+/// `VIETNAMESE_NFC`. A new face of a family that is not listed here must cover every letter, or
+/// its gap must be documented here.
+const VIETNAMESE_NFC_GAPS: &[(&str, &str)] = &[
+    ("Caladea", VIETNAMESE_CALADEA_POPPINS_GAP),
+    ("Poppins", VIETNAMESE_CALADEA_POPPINS_GAP),
+    ("Figtree", VIETNAMESE_FIGTREE_GAP),
+];
+
+#[test]
+fn latin_manifest_fonts_cover_vietnamese_glyphs() {
+    assert_eq!(VIETNAMESE_NFC.chars().count(), 134);
+    let unique: std::collections::BTreeSet<char> = VIETNAMESE_NFC.chars().collect();
+    assert_eq!(
+        unique.len(),
+        VIETNAMESE_NFC.chars().count(),
+        "Vietnamese NFC corpus must not contain duplicate characters"
+    );
+    assert_eq!(
+        VIETNAMESE_NFC
+            .chars()
+            .filter(|c| ('\u{1EA0}'..='\u{1EF9}').contains(c))
+            .count(),
+        90,
+        "the Vietnamese block U+1EA0..=U+1EF9 holds 90 code points"
+    );
+    assert_eq!(
+        VIETNAMESE_NFC.chars().filter(|c| c.is_uppercase()).count(),
+        67,
+        "67 lower-case plus 67 upper-case letters"
+    );
+    assert_eq!(VIETNAMESE_CALADEA_POPPINS_GAP.chars().count(), 88);
+    assert_eq!(VIETNAMESE_FIGTREE_GAP.chars().count(), 96);
+    for (family, gap) in VIETNAMESE_NFC_GAPS {
+        for c in gap.chars() {
+            assert!(
+                VIETNAMESE_NFC.contains(c),
+                "{family}: the documented gap must be a subset of the Vietnamese letters"
+            );
+        }
+    }
+
+    assert_eq!(LATIN_FONTS.len(), LATIN_FACE_COUNT);
+    for f in LATIN_FONTS {
+        let data = bytes(f);
+        let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+        let charmap = font.charmap();
+        let missing: String = VIETNAMESE_NFC
+            .chars()
+            .filter(|c| charmap.map(*c).is_none())
+            .collect();
+        let expected = VIETNAMESE_NFC_GAPS
+            .iter()
+            .find(|(family, _)| *family == f.family)
+            .map_or("", |(_, gap)| *gap);
+        assert_eq!(
+            missing, expected,
+            "{} {}: the Vietnamese gap differs from the documented one; re-check the upstream \
+             file, or document the new face in VIETNAMESE_NFC_GAPS",
+            f.family, f.style
+        );
+    }
+}
+
+/// A cmap entry is not coverage: every Vietnamese letter a face claims must map to a real glyph
+/// (not `.notdef`, which draws the missing-glyph box), draw an outline, and not share its glyph
+/// with another Vietnamese letter.
+#[test]
+fn latin_vietnamese_glyphs_have_outlines() {
+    for f in LATIN_FONTS {
+        let data = bytes(f);
+        let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+        // `Charmap::map` hides a `.notdef` mapping as "unmapped", so read the raw cmap table to
+        // see a letter that is mapped to glyph 0.
+        let cmap = font
+            .cmap()
+            .unwrap_or_else(|e| panic!("{}: no cmap: {e}", f.file));
+        for c in VIETNAMESE_NFC.chars() {
+            assert_ne!(
+                cmap.map_codepoint(c),
+                Some(skrifa::GlyphId::NOTDEF),
+                "{} {}: {c:?} maps to .notdef",
+                f.family,
+                f.style
+            );
+        }
+        let charmap = font.charmap();
+        let mut owner: std::collections::BTreeMap<skrifa::GlyphId, char> =
+            std::collections::BTreeMap::new();
+        for c in VIETNAMESE_NFC.chars() {
+            // Some families lack letters; the coverage test above documents those.
+            let Some(gid) = charmap.map(c) else { continue };
+            if let Some(first) = owner.insert(gid, c) {
+                panic!(
+                    "{} {}: {first:?} and {c:?} share glyph id {}",
+                    f.family,
+                    f.style,
+                    gid.to_u32()
+                );
+            }
+            assert_glyph_outline(&font, f.file, c);
+        }
+    }
+}
+
+/// The Vietnamese dong sign. It is a currency symbol, not a letter, so it stays out of
+/// `VIETNAMESE_NFC` and gets its own check.
+const VIETNAMESE_DONG: char = '\u{20AB}';
+
+/// The families none of whose faces has the dong sign. Every other family must draw it.
+const DONG_SIGN_GAP_FAMILIES: &[&str] = &["Caladea", "Playfair Display", "Poppins", "Figtree"];
+
+#[test]
+fn latin_dong_sign_is_drawn_or_documented_per_family() {
+    for f in LATIN_FONTS {
+        let data = bytes(f);
+        let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+        let cmap = font
+            .cmap()
+            .unwrap_or_else(|e| panic!("{}: no cmap: {e}", f.file));
+        // The raw table also shows a mapping to `.notdef`, which `Charmap::map` reports as none.
+        let raw = cmap.map_codepoint(VIETNAMESE_DONG);
+        assert_ne!(
+            raw,
+            Some(skrifa::GlyphId::NOTDEF),
+            "{} {}: the dong sign maps to .notdef",
+            f.family,
+            f.style
+        );
+        if DONG_SIGN_GAP_FAMILIES.contains(&f.family) {
+            assert!(
+                raw.is_none() && font.charmap().map(VIETNAMESE_DONG).is_none(),
+                "{} {}: the documented dong sign gap changed; re-check the upstream file",
+                f.family,
+                f.style
+            );
+        } else {
+            assert!(
+                raw.is_some(),
+                "{} {} has no dong sign; document the family in DONG_SIGN_GAP_FAMILIES",
+                f.family,
+                f.style
+            );
+            assert_glyph_outline(&font, f.file, VIETNAMESE_DONG);
+        }
+    }
+}
+
+/// The combining marks a decomposed (NFD) Vietnamese string uses: the five tone marks
+/// `U+0300 U+0301 U+0303 U+0309 U+0323` plus the three marks that decompose `Ă Â Ê Ô Ơ Ư`
+/// (`U+0302 U+0306 U+031B`). Precomposed NFC text, which is what the catalog promises, needs none
+/// of them, but imported, copy-pasted or legacy NFD text does. Some families lack some of the
+/// eight; they are listed exactly below so NFD behaviour stays known.
+const VIETNAMESE_NFD_MARKS: [char; 8] = [
+    '\u{0300}', // combining grave accent
+    '\u{0301}', // combining acute accent
+    '\u{0302}', // combining circumflex accent
+    '\u{0303}', // combining tilde
+    '\u{0306}', // combining breve
+    '\u{0309}', // combining hook above
+    '\u{031B}', // combining horn
+    '\u{0323}', // combining dot below
+];
+
+/// The exact NFD marks each family omits; every unlisted family carries all eight. Poppins carries
+/// none of the eight and Carlito only the horn; Caladea and Figtree lack the hook above, the horn
+/// and the dot below; Roboto lacks the circumflex, breve and horn; Open Sans and Playfair Display
+/// lack only the horn that `Ơ`/`Ư` need when text arrives decomposed.
+const VIETNAMESE_NFD_MARK_GAPS: &[(&str, &[char])] = &[
+    (
+        "Carlito",
+        &[
+            '\u{0300}', '\u{0301}', '\u{0302}', '\u{0303}', '\u{0306}', '\u{0309}', '\u{0323}',
+        ],
+    ),
+    ("Caladea", &['\u{0309}', '\u{031B}', '\u{0323}']),
+    ("Figtree", &['\u{0309}', '\u{031B}', '\u{0323}']),
+    ("Open Sans", &['\u{031B}']),
+    ("Roboto", &['\u{0302}', '\u{0306}', '\u{031B}']),
+    ("Playfair Display", &['\u{031B}']),
+    (
+        "Poppins",
+        &[
+            '\u{0300}', '\u{0301}', '\u{0302}', '\u{0303}', '\u{0306}', '\u{0309}', '\u{031B}',
+            '\u{0323}',
+        ],
+    ),
+];
+
+#[test]
+fn latin_vietnamese_nfd_marks_are_documented_per_family() {
+    assert_eq!(VIETNAMESE_NFD_MARKS.len(), 8);
+    for f in LATIN_FONTS {
+        let expected = VIETNAMESE_NFD_MARK_GAPS
+            .iter()
+            .find(|(family, _)| *family == f.family)
+            .map(|(_, marks)| *marks)
+            .unwrap_or(&[]);
+
+        let data = bytes(f);
+        let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+        let charmap = font.charmap();
+        let missing: Vec<char> = VIETNAMESE_NFD_MARKS
+            .iter()
+            .copied()
+            .filter(|c| charmap.map(*c).is_none())
+            .collect();
+        assert_eq!(
+            missing, expected,
+            "{} {}: the documented NFD mark gap changed; re-check the upstream file",
+            f.family, f.style
+        );
+        for c in VIETNAMESE_NFD_MARKS
+            .iter()
+            .filter(|c| charmap.map(**c).is_some())
+        {
+            assert_glyph_outline(&font, f.file, *c);
+        }
+    }
+}
+
 #[test]
 fn latin_variable_styles_are_variable_fonts() {
     // A style named "... Variable" must be a variable font with a real weight range; any other
@@ -1788,6 +2071,10 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         (
             "fonts/montserrat/OFL.txt",
             "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+        ),
+        (
+            "fonts/noto-sans/OFL.txt",
+            "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
         ),
         (
             "fonts/noto-sans-condensed/OFL.txt",
