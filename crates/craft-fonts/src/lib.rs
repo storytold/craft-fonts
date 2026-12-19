@@ -213,6 +213,43 @@ mod tests {
     }
 
     #[test]
+    fn paths_outside_the_fonts_folder_are_errors() {
+        let line = |file: &str, licence_file: &str| {
+            let sha = "0".repeat(64);
+            format!("A | B | {file} | Latn | OFL-1.1 | {licence_file} | {sha} | s")
+        };
+        for file in [
+            "fonts/../../etc/passwd",
+            "/etc/passwd",
+            "../a.ttf",
+            "src/lib.rs",
+            "fonts/.. /.. /secret.txt",
+            "fonts/.. ./a.ttf",
+            "fonts/a/A.ttf.",
+        ] {
+            assert_eq!(
+                parse_manifest(&line(file, "fonts/a/OFL.txt")),
+                Err(ManifestError::BadPath {
+                    line: 1,
+                    field: "file"
+                }),
+                "{file}"
+            );
+        }
+        for licence_file in ["fonts/a/../../../OFL.txt", "/etc/passwd"] {
+            assert_eq!(
+                parse_manifest(&line("fonts/a/A.ttf", licence_file)),
+                Err(ManifestError::BadPath {
+                    line: 1,
+                    field: "licence file"
+                }),
+                "{licence_file}"
+            );
+        }
+        assert!(parse_manifest(&line("fonts/a/A.ttf", "fonts/a/OFL.txt")).is_ok());
+    }
+
+    #[test]
     fn a_missing_checkout_is_an_error() {
         assert!(matches!(
             load(Path::new("/nonexistent/craft-fonts")),

@@ -33,6 +33,8 @@ pub enum ManifestError {
     EmptyField { line: usize, field: &'static str },
     /// The SHA-256 is not 64 lower-case hex digits.
     BadSha256 { line: usize },
+    /// The file or licence file is not a relative path under `fonts/`.
+    BadPath { line: usize, field: &'static str },
 }
 
 impl std::fmt::Display for ManifestError {
@@ -48,6 +50,10 @@ impl std::fmt::Display for ManifestError {
             Self::BadSha256 { line } => write!(
                 f,
                 "manifest line {line}: sha256 must be 64 lower-case hex digits"
+            ),
+            Self::BadPath { line, field } => write!(
+                f,
+                "manifest line {line}: the {field} field must be a relative path under fonts/ with no .. component"
             ),
         }
     }
@@ -71,8 +77,9 @@ const FIELDS: [&str; 8] = [
 /// # Errors
 ///
 /// Returns `ManifestError::FieldCount` when a line does not contain exactly eight fields,
-/// `ManifestError::EmptyField` when a required field is empty, and
-/// `ManifestError::BadSha256` when the digest is not 64 lower-case hexadecimal digits.
+/// `ManifestError::EmptyField` when a required field is empty,
+/// `ManifestError::BadSha256` when the digest is not 64 lower-case hexadecimal digits, and
+/// `ManifestError::BadPath` when the file or licence file is not a relative path under `fonts/`.
 pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
     let mut out = Vec::new();
     for (i, raw) in text.lines().enumerate() {
@@ -119,6 +126,11 @@ pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
         {
             return Err(ManifestError::BadSha256 { line });
         }
+        for (field, path) in [("file", file), ("licence file", licence_file)] {
+            if !under_fonts(path) {
+                return Err(ManifestError::BadPath { line, field });
+            }
+        }
         out.push(Entry {
             family: (*family).to_string(),
             style: (*style).to_string(),
@@ -135,4 +147,18 @@ pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
         });
     }
     Ok(out)
+}
+
+/// Whether `path` starts with `fonts/`, names something in it and has no root, prefix or `..`
+/// component, so joining it to the repository root stays in the fonts folder. A name ending in a
+/// dot or a space is refused too: Windows drops those when it opens a path, so `.. ` is `..` there.
+fn under_fonts(path: &str) -> bool {
+    use std::path::{Component, Path};
+    let parts: Vec<Component<'_>> = Path::new(path).components().collect();
+    parts.len() > 1
+        && parts.first() == Some(&Component::Normal(std::ffi::OsStr::new("fonts")))
+        && parts.iter().all(|c| match c {
+            Component::Normal(name) => name.to_str().is_some_and(|n| !n.ends_with(['.', ' '])),
+            _ => false,
+        })
 }
