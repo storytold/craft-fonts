@@ -32,6 +32,7 @@ native-only Simplified Chinese face).
 | `fonts/noto-sans-kannada/NotoSansKannada.ttf` | Noto Sans Kannada (variable) | The Noto Project Authors | [google/fonts@bd8f81d](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanskannada) | OFL-1.1 (`fonts/noto-sans-kannada/OFL.txt`) |
 | `fonts/noto-sans-malayalam/NotoSansMalayalam.ttf` | Noto Sans Malayalam (variable) | The Noto Project Authors | [google/fonts@bd8f81d](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansmalayalam) | OFL-1.1 (`fonts/noto-sans-malayalam/OFL.txt`) |
 | `fonts/lxgw-wenkai-lite/LXGWWenKaiLite-Regular.ttf` | LXGW WenKai Lite Regular | LXGW / Luo Xia Gu Wu; derived from Fontworks Klee One | [lxgw/LxgwWenKai-Lite v1.530](https://github.com/lxgw/LxgwWenKai-Lite/releases/tag/v1.530) | OFL-1.1 (`fonts/lxgw-wenkai-lite/OFL.txt`) |
+| `fonts/bravura/Bravura.otf` | Bravura Regular (SMuFL music notation) | Steinberg Media Technologies GmbH | [steinbergmedia/bravura@37b1943 (bravura-1.482)](https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae/redist/otf) | OFL-1.1 (`fonts/bravura/OFL.txt`) |
 
 The OFL allows these fonts to be bundled, embedded and redistributed with software, provided the
 licence text travels with them and the fonts are not sold on their own. "Shippori Mincho",

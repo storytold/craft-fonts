@@ -2124,3 +2124,80 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         assert_eq!(hex, hash, "{path}: complete upstream licence changed");
     }
 }
+
+/// The opt-in music notation manifest (SMuFL). Only apps that draw music notation read it, so it
+/// stays out of the default `FONTS`/embed payload.
+const MUSIC_MANIFEST: &str = "fonts/music-manifest.txt";
+/// SMuFL code points a tablature/score editor draws: clefs, noteheads, flags, accidentals,
+/// rests, dots, articulations, dynamics, pick strokes, ornaments and tuplet digits.
+const SMUFL_SAMPLE: &[char] = &[
+    '\u{E050}', '\u{E062}', '\u{E069}', '\u{E0A2}', '\u{E0A3}', '\u{E0A4}', '\u{E0A9}', '\u{E1D5}',
+    '\u{E1E7}', '\u{E240}', '\u{E247}', '\u{E260}', '\u{E261}', '\u{E262}', '\u{E4A0}', '\u{E4A2}',
+    '\u{E4AC}', '\u{E4E3}', '\u{E4E9}', '\u{E520}', '\u{E52F}', '\u{E566}', '\u{E610}', '\u{E612}',
+    '\u{E883}',
+];
+
+fn bravura_entry() -> Entry {
+    let entries = optional_entries(MUSIC_MANIFEST);
+    assert_eq!(
+        entries.len(),
+        1,
+        "{MUSIC_MANIFEST} must hold exactly the one reviewed Bravura row"
+    );
+    entries.into_iter().next().unwrap()
+}
+
+#[test]
+fn music_opt_in_row_matches_its_file_and_stays_out_of_the_default_set() {
+    let e = bravura_entry();
+    let data = bytes_from_entry(&e);
+    assert_eq!(
+        hex_digest(&Sha256::digest(&data)),
+        e.sha256,
+        "{}: the file changed; update the music manifest only after checking the new upstream source",
+        e.file
+    );
+    assert_eq!(
+        &data[..4],
+        b"OTTO",
+        "{}: expected one CFF OpenType face",
+        e.file
+    );
+    assert_eq!(
+        std::path::Path::new(&e.file).parent(),
+        std::path::Path::new(&e.licence_file).parent(),
+        "the licence must sit next to the font it covers"
+    );
+    let licence = std::fs::read_to_string(craft_fonts_tests::repo_root().join(&e.licence_file))
+        .unwrap_or_else(|err| panic!("{}: {err}", e.licence_file));
+    assert!(licence.contains("SIL OPEN FONT LICENSE Version 1.1"));
+    assert!(
+        licence.contains("Reserved Font Name \"Bravura\""),
+        "{}: the upstream Reserved Font Name is missing",
+        e.licence_file
+    );
+    assert!(
+        !all().any(|f| f.family == e.family.as_str() || f.file == e.file.as_str()),
+        "the opt-in music face must not be in FONTS or LATIN_FONTS"
+    );
+}
+
+#[test]
+fn music_face_names_itself_and_draws_the_smufl_sample() {
+    let e = bravura_entry();
+    let data = bytes_from_entry(&e);
+    let font = FontRef::new(&data).unwrap_or_else(|err| panic!("{}: {err}", e.file));
+    let families: Vec<String> = font
+        .localized_strings(StringId::FAMILY_NAME)
+        .map(|s| s.to_string())
+        .collect();
+    assert!(
+        families.iter().any(|n| n.as_str() == e.family),
+        "{}: name table has {families:?}, manifest says {:?}",
+        e.file,
+        e.family
+    );
+    for &c in SMUFL_SAMPLE {
+        assert_glyph_outline(&font, &e.file, c);
+    }
+}

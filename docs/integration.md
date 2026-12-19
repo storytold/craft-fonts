@@ -221,6 +221,15 @@ The central tests in `crates/craft-fonts-tests/tests/fonts.rs` parse the optiona
 one static weight-400 face without `fvar`/`avar`/`STAT`, outlines for `简体中文演示文稿` and
 `简`, the 24 MiB ceiling, and that the face is absent from `FONTS`/`fonts/manifest.txt`.
 
+## Optional music notation manifest
+
+`fonts/music-manifest.txt` lists Bravura, the SMuFL reference font, for apps that draw music
+notation (clefs, noteheads, rests, accidentals and so on, in the Private Use Area U+E000-U+F8FF).
+It uses the same eight-field format and parser and is read only by apps that opt in; it is not in
+`FONTS`, `LATIN_FONTS` or either embed payload. Use it as the notation face itself, not as a
+text fallback. The tests check its row, SHA-256, adjacent licence with the Reserved Font Name
+"Bravura", its family name, and outlines for a sample of SMuFL glyphs.
+
 ## Using the fonts
 
 - **UI (egui):** append permitted craft faces at the end of each interface font family, after
@@ -300,8 +309,8 @@ craft-fonts' `ATTRIBUTION.md`.
 1. Put the file and its licence under `fonts/<family>/`, from a pinned upstream commit.
 2. Add a manifest line (with its SHA-256) and an `ATTRIBUTION.md` row. A Latin presentation face
    belongs in `fonts/latin-manifest.txt`; a face that only some native consumers should embed
-   belongs in `fonts/simplified-chinese-manifest.txt`; neither belongs in the default
-   `fonts/manifest.txt`.
+   belongs in `fonts/simplified-chinese-manifest.txt`; a music notation (SMuFL) face belongs in
+   `fonts/music-manifest.txt`; none of these belongs in the default `fonts/manifest.txt`.
 3. `cargo test --workspace`: `craft-fonts-tests` checks the checksum, licence, family and style
    names, and, for Japanese fonts, coverage and vertical-text support. Add exact ISO 15924
    script assertions for any new face. Coverage tests may claim only glyphs the face really
