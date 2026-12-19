@@ -1088,7 +1088,7 @@ fn bytes_from_entry(e: &Entry) -> Vec<u8> {
 /// `build.rs`; consumers that read only `fonts/manifest.txt` must not receive these faces, and it
 /// is deliberately not part of the default `FONTS`/`embed` payload.
 const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
-const LATIN_FACE_COUNT: usize = 57;
+const LATIN_FACE_COUNT: usize = 58;
 const LATIN_FAMILY_COUNT: usize = 18;
 const INTER_LICENCE_FILE: &str = "fonts/inter/OFL.txt";
 const INTER_LICENCE_SHA256: &str =
@@ -1404,6 +1404,12 @@ const LATIN_FACES: &[(&str, &str, &str, &str)] = &[
         "Italic Variable",
         "fonts/nunito-sans/NunitoSans-Italic.ttf",
         "d9d5db18f3c11221a4fbb553cbc709391c1179964c7eaa4466ef43c78aa4492f",
+    ),
+    (
+        "Noto Sans",
+        "Regular",
+        "fonts/noto-sans/NotoSans-Regular.ttf",
+        "f3961a9cde016d41a4879aecda1474d3a36d6bf54fa0e4643de029cc2248b0e8",
     ),
     (
         "Noto Sans",
@@ -2065,6 +2071,10 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         (
             "fonts/montserrat/OFL.txt",
             "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+        ),
+        (
+            "fonts/noto-sans/OFL.txt",
+            "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
         ),
         (
             "fonts/noto-sans-condensed/OFL.txt",
