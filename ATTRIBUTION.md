@@ -44,7 +44,7 @@ The Symbols variable font keeps its upstream bytes; only its filename changes fr
 
 ## Latin presentation fonts (`fonts/latin-manifest.txt`)
 
-Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 18 families and 58 faces, about 20.6 MiB (21,566,012 bytes of font files). All are OFL-1.1.
+Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 38 families and 95 faces, about 33.7 MiB (35,314,972 bytes of font files). All are OFL-1.1.
 Variable-font files are renamed without their `[axes]` suffix (e.g. `Montserrat[wght].ttf` is
 `Montserrat.ttf`); each licence file is the upstream licence text (upstream `LICENSE.txt`,
 `LICENSE` or `LICENSE.md` for Inter, Liberation and Source) saved as `OFL.txt`. Font files are
@@ -110,9 +110,46 @@ byte-identical to upstream.
 | `fonts/figtree/Figtree-SemiBold.ttf` | Figtree SemiBold | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-SemiBold.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 | `fonts/figtree/Figtree-Bold.ttf` | Figtree Bold | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Bold.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 | `fonts/figtree/Figtree.ttf` | Figtree (variable) | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/variable) (`fonts/variable/Figtree[wght].ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
+| `fonts/anton/Anton-Regular.ttf` | Anton Regular | The Anton Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/anton) | OFL-1.1 (`fonts/anton/OFL.txt`) |
+| `fonts/bebas-neue/BebasNeue-Regular.ttf` | Bebas Neue Regular | by Dharma Type | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/bebasneue) | OFL-1.1 (`fonts/bebas-neue/OFL.txt`) |
+| `fonts/caveat/Caveat.ttf` | Caveat Variable | The Caveat Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/caveat) | OFL-1.1 (`fonts/caveat/OFL.txt`) |
+| `fonts/comfortaa/Comfortaa.ttf` | Comfortaa Variable | The Comfortaa Project Authors, with Reserved Font Name "Comfortaa" | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/comfortaa) | OFL-1.1 (`fonts/comfortaa/OFL.txt`) |
+| `fonts/cormorant-garamond/CormorantGaramond.ttf` | Cormorant Garamond Variable | the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/cormorantgaramond) | OFL-1.1 (`fonts/cormorant-garamond/OFL.txt`) |
+| `fonts/cormorant-garamond/CormorantGaramond-Italic.ttf` | Cormorant Garamond Italic Variable | the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/cormorantgaramond) | OFL-1.1 (`fonts/cormorant-garamond/OFL.txt`) |
+| `fonts/exo-2/Exo2.ttf` | Exo 2 Variable | The Exo 2 Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/exo2) | OFL-1.1 (`fonts/exo-2/OFL.txt`) |
+| `fonts/exo-2/Exo2-Italic.ttf` | Exo 2 Italic Variable | The Exo 2 Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/exo2) | OFL-1.1 (`fonts/exo-2/OFL.txt`) |
+| `fonts/fira-sans/FiraSans-Regular.ttf` | Fira Sans Regular | The Mozilla Foundation and Telefonica S.A | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/firasans) | OFL-1.1 (`fonts/fira-sans/OFL.txt`) |
+| `fonts/fira-sans/FiraSans-Bold.ttf` | Fira Sans Bold | The Mozilla Foundation and Telefonica S.A | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/firasans) | OFL-1.1 (`fonts/fira-sans/OFL.txt`) |
+| `fonts/fira-sans/FiraSans-Italic.ttf` | Fira Sans Italic | The Mozilla Foundation and Telefonica S.A | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/firasans) | OFL-1.1 (`fonts/fira-sans/OFL.txt`) |
+| `fonts/fira-sans/FiraSans-BoldItalic.ttf` | Fira Sans Bold Italic | The Mozilla Foundation and Telefonica S.A | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/firasans) | OFL-1.1 (`fonts/fira-sans/OFL.txt`) |
+| `fonts/golos-text/GolosText.ttf` | Golos Text Variable | The Golos Text Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/golostext) | OFL-1.1 (`fonts/golos-text/OFL.txt`) |
+| `fonts/jost/Jost.ttf` | Jost Variable | The Jost Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/jost) | OFL-1.1 (`fonts/jost/OFL.txt`) |
+| `fonts/jost/Jost-Italic.ttf` | Jost Italic Variable | The Jost Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/jost) | OFL-1.1 (`fonts/jost/OFL.txt`) |
+| `fonts/lora/Lora.ttf` | Lora Variable | The Lora Project Authors, with Reserved Font Name "Lora" | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/lora) | OFL-1.1 (`fonts/lora/OFL.txt`) |
+| `fonts/lora/Lora-Italic.ttf` | Lora Italic Variable | The Lora Project Authors, with Reserved Font Name "Lora" | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/lora) | OFL-1.1 (`fonts/lora/OFL.txt`) |
+| `fonts/manrope/Manrope.ttf` | Manrope Variable | The Manrope Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/manrope) | OFL-1.1 (`fonts/manrope/OFL.txt`) |
+| `fonts/oswald/Oswald.ttf` | Oswald Variable | The Oswald Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/oswald) | OFL-1.1 (`fonts/oswald/OFL.txt`) |
+| `fonts/pacifico/Pacifico-Regular.ttf` | Pacifico Regular | The Pacifico Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/pacifico) | OFL-1.1 (`fonts/pacifico/OFL.txt`) |
+| `fonts/pt-sans/PTSans-Regular.ttf` | PT Sans Regular | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptsans) | OFL-1.1 (`fonts/pt-sans/OFL.txt`) |
+| `fonts/pt-sans/PTSans-Bold.ttf` | PT Sans Bold | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptsans) | OFL-1.1 (`fonts/pt-sans/OFL.txt`) |
+| `fonts/pt-sans/PTSans-Italic.ttf` | PT Sans Italic | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptsans) | OFL-1.1 (`fonts/pt-sans/OFL.txt`) |
+| `fonts/pt-sans/PTSans-BoldItalic.ttf` | PT Sans Bold Italic | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptsans) | OFL-1.1 (`fonts/pt-sans/OFL.txt`) |
+| `fonts/pt-sans-narrow/PTSansNarrow-Regular.ttf` | PT Sans Narrow Regular | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptsansnarrow) | OFL-1.1 (`fonts/pt-sans-narrow/OFL.txt`) |
+| `fonts/pt-sans-narrow/PTSansNarrow-Bold.ttf` | PT Sans Narrow Bold | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptsansnarrow) | OFL-1.1 (`fonts/pt-sans-narrow/OFL.txt`) |
+| `fonts/pt-serif/PTSerif-Regular.ttf` | PT Serif Regular | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptserif) | OFL-1.1 (`fonts/pt-serif/OFL.txt`) |
+| `fonts/pt-serif/PTSerif-Bold.ttf` | PT Serif Bold | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptserif) | OFL-1.1 (`fonts/pt-serif/OFL.txt`) |
+| `fonts/pt-serif/PTSerif-Italic.ttf` | PT Serif Italic | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptserif) | OFL-1.1 (`fonts/pt-serif/OFL.txt`) |
+| `fonts/pt-serif/PTSerif-BoldItalic.ttf` | PT Serif Bold Italic | ParaType Ltd. | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/ptserif) | OFL-1.1 (`fonts/pt-serif/OFL.txt`) |
+| `fonts/raleway/Raleway.ttf` | Raleway Variable | The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway" | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/raleway) | OFL-1.1 (`fonts/raleway/OFL.txt`) |
+| `fonts/raleway/Raleway-Italic.ttf` | Raleway Italic Variable | The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway" | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/raleway) | OFL-1.1 (`fonts/raleway/OFL.txt`) |
+| `fonts/roboto-condensed/RobotoCondensed.ttf` | Roboto Condensed Variable | The Roboto Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/robotocondensed) | OFL-1.1 (`fonts/roboto-condensed/OFL.txt`) |
+| `fonts/roboto-condensed/RobotoCondensed-Italic.ttf` | Roboto Condensed Italic Variable | The Roboto Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/robotocondensed) | OFL-1.1 (`fonts/roboto-condensed/OFL.txt`) |
+| `fonts/rubik/Rubik.ttf` | Rubik Variable | The Rubik Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/rubik) | OFL-1.1 (`fonts/rubik/OFL.txt`) |
+| `fonts/rubik/Rubik-Italic.ttf` | Rubik Italic Variable | The Rubik Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/rubik) | OFL-1.1 (`fonts/rubik/OFL.txt`) |
+| `fonts/unbounded/Unbounded.ttf` | Unbounded Variable | The Unbounded Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/unbounded) | OFL-1.1 (`fonts/unbounded/OFL.txt`) |
 
 "Inter", "Carlito", "Caladea", "Liberation", "Source", "Montserrat", "Lato", "Open Sans", "Roboto",
-"Merriweather", "Playfair Display", "Poppins", "Nunito Sans", "Noto" and "Figtree" are the authors' names for their
+"Merriweather", "Playfair Display", "Poppins", "Nunito Sans", "Noto", "Figtree", "Anton", "Bebas Neue", "Caveat", "Comfortaa", "Cormorant", "Exo 2", "Fira", "Golos Text", "Jost", "Lora", "Manrope", "Oswald", "Pacifico", "PT Sans", "PT Serif", "Raleway", "Roboto Condensed", "Rubik" and "Unbounded" are the authors' names for their
 fonts (several are Reserved Font Names under the OFL); we use the files unmodified. Carlito,
 Caladea and Liberation are metric-compatible with Calibri, Cambria, Arial, Times New Roman and
 Courier New; those names are trademarks of their owners and are used only to describe
@@ -120,6 +157,6 @@ compatibility.
 
 The eight **Adobe-authored** Source Sans 3 and Source Serif 4 faces remain in this central catalog
 for provenance and reuse, but consumers that must not embed Adobe fonts filter those two families
-(8 of the 58 faces, 2,594,420 bytes) and keep the remaining 50. DeckCraft already applies that
+(8 of the 95 faces, 2,594,420 bytes) and keep the remaining 87. DeckCraft already applies that
 filter; FigCraft adds it in its own build. Filtering is a consumer obligation and does not change
 the manifest or these pinned hashes.
