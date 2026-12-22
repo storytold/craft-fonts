@@ -14,6 +14,7 @@ Chinese face).
 | `fonts/biz-ud-pgothic/BIZUDPGothic-Bold.ttf` | BIZ UDPGothic Bold | The BIZ UDGothic Project Authors (Morisawa Inc.) | [googlefonts/morisawa-biz-ud-gothic@18934af](https://github.com/googlefonts/morisawa-biz-ud-gothic/tree/18934af56b9c003ca58c54bffbf226848cb11032) | OFL-1.1 (`fonts/biz-ud-pgothic/OFL.txt`) |
 | `fonts/biz-ud-mincho/BIZUDMincho-Regular.ttf` | BIZ UDMincho Regular | The BIZ UDMincho Project Authors (Morisawa Inc., design TypeBank Co., Ltd.) | [google/fonts@63833b7](https://github.com/google/fonts/tree/63833b7d10bb1f86a8f0b91cba2d3ae1f68d1aa3/ofl/bizudmincho) | OFL-1.1 (`fonts/biz-ud-mincho/OFL.txt`) |
 | `fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf` | Noto Sans CJK SC Regular | The Noto Project Authors (Adobe, Google) | [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese) | OFL-1.1 (`fonts/noto-sans-cjk-sc/OFL.txt`) |
+| `fonts/noto-sans-cjk-tc/NotoSansCJKtc-Regular.otf` | Noto Sans CJK TC Regular | The Noto Project Authors (Adobe, Google) | [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/TraditionalChinese) | OFL-1.1 (`fonts/noto-sans-cjk-tc/OFL.txt`) |
 | `fonts/noto-sans-arabic/NotoSansArabic.ttf` | Noto Sans Arabic (variable) | The Noto Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/notosansarabic) | OFL-1.1 (`fonts/noto-sans-arabic/OFL.txt`) |
 | `fonts/noto-sans-thai/NotoSansThai.ttf` | Noto Sans Thai (variable) | The Noto Project Authors | [google/fonts@8b0a1d0](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosansthai) | OFL-1.1 (`fonts/noto-sans-thai/OFL.txt`) |
 | `fonts/noto-sans-lao/NotoSansLao.ttf` | Noto Sans Lao (variable) | The Noto Project Authors | [google/fonts@8b0a1d0](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosanslao) | OFL-1.1 (`fonts/noto-sans-lao/OFL.txt`) |
@@ -44,7 +45,7 @@ The Symbols variable font keeps its upstream bytes; only its filename changes fr
 
 ## Latin presentation fonts (`fonts/latin-manifest.txt`)
 
-Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 18 families and 57 faces, about 20.2 MiB (21,134,648 bytes of font files). All are OFL-1.1.
+Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 18 families and 58 faces, about 20.6 MiB (21,566,012 bytes of font files). All are OFL-1.1.
 Variable-font files are renamed without their `[axes]` suffix (e.g. `Montserrat[wght].ttf` is
 `Montserrat.ttf`); each licence file is the upstream licence text (upstream `LICENSE.txt`,
 `LICENSE` or `LICENSE.md` for Inter, Liberation and Source) saved as `OFL.txt`. Font files are
@@ -103,6 +104,7 @@ byte-identical to upstream.
 | `fonts/poppins/Poppins-Italic.ttf` | Poppins Italic | The Poppins Project Authors (Indian Type Foundry) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/poppins) | OFL-1.1 (`fonts/poppins/OFL.txt`) |
 | `fonts/nunito-sans/NunitoSans.ttf` | Nunito Sans (variable) | The Nunito Sans Project Authors (Fonthausen) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/nunitosans) | OFL-1.1 (`fonts/nunito-sans/OFL.txt`) |
 | `fonts/nunito-sans/NunitoSans-Italic.ttf` | Nunito Sans Italic (variable) | The Nunito Sans Project Authors (Fonthausen) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/nunitosans) | OFL-1.1 (`fonts/nunito-sans/OFL.txt`) |
+| `fonts/noto-sans/NotoSans-Regular.ttf` | Noto Sans Regular | The Noto Project Authors | [notofonts/latin-greek-cyrillic NotoSans-v2.015 release](https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip) (`NotoSans/unhinted/ttf/NotoSans-Regular.ttf`) | OFL-1.1 (`fonts/noto-sans/OFL.txt`) |
 | `fonts/noto-sans-condensed/NotoSans-CondensedSemiBold.ttf` | Noto Sans Condensed SemiBold | The Noto Project Authors | [notofonts/latin-greek-cyrillic NotoSans-v2.015 release](https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip) (`NotoSans/unhinted/ttf/NotoSans-CondensedSemiBold.ttf`) | OFL-1.1 (`fonts/noto-sans-condensed/OFL.txt`) |
 | `fonts/figtree/Figtree-Regular.ttf` | Figtree Regular | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Regular.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 | `fonts/figtree/Figtree-Italic.ttf` | Figtree Italic | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Italic.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
@@ -119,7 +121,7 @@ compatibility.
 
 The eight **Adobe-authored** Source Sans 3 and Source Serif 4 faces remain in this central catalog
 for provenance and reuse, but consumers that must not embed Adobe fonts filter those two families
-(8 of the 57 faces, 2,594,420 bytes) and keep the remaining 49. DeckCraft already applies that
+(8 of the 58 faces, 2,594,420 bytes) and keep the remaining 50. DeckCraft already applies that
 filter; FigCraft adds it in its own build. Filtering is a consumer obligation and does not change
 the manifest or these pinned hashes.
 

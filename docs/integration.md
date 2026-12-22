@@ -137,8 +137,8 @@ app was built without craft-fonts. Code that uses it must work when it is empty.
 the Latin presentation catalog: Inter, the metric-compatible Office substitutes (Carlito for
 Calibri, Caladea for Cambria, Liberation Sans / Serif / Mono for Arial / Times New Roman /
 Courier New), Source Sans 3, Source Serif 4, Montserrat, Lato, Open Sans, Roboto, Merriweather,
-Playfair Display, Poppins, Nunito Sans, Noto Sans Condensed SemiBold and Figtree. The central catalog is
-**18 families, 57 faces, about 20.2 MiB** (21,134,648 bytes of font files). The fonts are listed in `README.md` and
+Playfair Display, Poppins, Nunito Sans, Noto Sans (Regular and Condensed SemiBold) and Figtree. The central catalog is
+**18 families, 58 faces, about 20.6 MiB** (21,566,012 bytes of font files). The fonts are listed in `README.md` and
 `ATTRIBUTION.md`.
 
 The recipe above reads only `fonts/manifest.txt`, so **apps that don't opt in are unchanged**. An
