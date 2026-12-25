@@ -2246,12 +2246,30 @@ fn assert_drawn_at_side_bearing(font: &FontRef<'_>, file: &str, text: &str) {
     }
 }
 
+/// In vertical text a TrueType glyph's origin is its top side bearing above `yMax`: 880 units for
+/// these characters in the noto-cjk sources, which converted glyphs must keep.
+fn assert_default_vertical_origin(font: &FontRef<'_>, file: &str, text: &str) {
+    let vmtx = font.vmtx().unwrap_or_else(|e| panic!("{file}: vmtx: {e}"));
+    let loca = font
+        .loca(None)
+        .unwrap_or_else(|e| panic!("{file}: loca: {e}"));
+    let glyf = font.glyf().unwrap_or_else(|e| panic!("{file}: glyf: {e}"));
+    for c in text.chars() {
+        let origin = font.charmap().map(c).and_then(|id| {
+            let glyph = loca.get_glyf(id, &glyf).ok().flatten()?;
+            Some(i32::from(vmtx.side_bearing(id)?) + i32::from(glyph.y_max()))
+        });
+        assert_eq!(origin, Some(880), "{file}: {c:?}: vertical origin");
+    }
+}
+
 /// Each interface face (`role` `ui`) is a TrueType-outline face, as craft-fonts-build defines the
 /// role; draws its script's basic set; and keeps the layout features interface text needs. Every CJK
-/// script has exactly one, and only the main manifest has roles.
+/// script has exactly one, and the opt-in manifests have no roles.
 #[test]
 fn ui_faces_are_glyf_sources_for_their_script() {
     assert!(LATIN_FONTS.iter().all(|f| f.role.is_none()));
+    assert!(lxgw_entry().role.is_none());
     let ui: Vec<&Font> = FONTS.iter().filter(|f| f.role == Some(ROLE_UI)).collect();
     let mut scripts = std::collections::BTreeSet::new();
     for f in ui {
@@ -2307,6 +2325,9 @@ fn ui_faces_are_glyf_sources_for_their_script() {
         } else {
             &["vert", "locl"]
         };
+        if !f.scripts.contains(&"Jpan") {
+            assert_default_vertical_origin(&font, f.file, "へヘ中");
+        }
         for tag in needed {
             assert!(
                 tags.iter().any(|t| t == tag),
