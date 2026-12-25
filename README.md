@@ -21,12 +21,14 @@ This library is meant to have the following:
 | Path | What |
 |---|---|
 | `fonts/` | The font files, one directory per family, each with its licence. |
-| `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source. |
-| `fonts/latin-manifest.txt` | Opt-in Latin presentation catalog, same eight-field format: 16 families and 51 faces (about 19.5 MiB). Not in the default `FONTS` or `embed` payload. |
-| `fonts/simplified-chinese-manifest.txt` | Opt-in native-only Simplified Chinese row, same eight-field format. Not in `FONTS` or the embed payload. |
+| `fonts/ui/` | CJK interface faces with TrueType outlines, which apps cut to their own catalogs at build time (see below). |
+| `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source, and the role `ui` on the interface faces. |
+| `fonts/latin-manifest.txt` | Opt-in Latin presentation catalog, same format without roles: 18 families and 58 faces (about 20.6 MiB). Not in the default `FONTS` or `embed` payload. |
+| `fonts/simplified-chinese-manifest.txt` | Opt-in native-only Simplified Chinese row, same format without roles. Not in `FONTS` or the embed payload. |
+| `tools/ui-sources` | Regenerates `fonts/ui/` and its manifest lines (Python, run with `uv`). |
 | `ATTRIBUTION.md` | Authors, pinned sources and licences. |
 | `crates/craft-fonts` | Rust: the default and opt-in Latin manifests as static tables, finding a checkout (`CRAFT_FONTS_DIR`), loading them, and `embed` / `embed-latin` features that compile the fonts in. |
-| `crates/craft-fonts-tests` | Tests asserted on these fonts: checksums, licences, family/style names, Inter/Latin provenance and faces, Japanese/Korean/Hebrew/Devanagari/Myanmar/symbol coverage and outlines, codepoint coverage of the other Indian scripts, static-face metadata and vertical-text (`vert`/`vrt2`) support. |
+| `crates/craft-fonts-tests` | Tests asserted on these fonts: checksums, licences, family/style names, Inter/Latin provenance and faces, Japanese/Korean/Hebrew/Devanagari/Myanmar/symbol coverage and outlines, codepoint coverage of the other Indian scripts, Armenian/Ethiopic/emoji/key-symbol coverage, static-face metadata, vertical-text (`vert`/`vrt2`) support, and that each interface face is TrueType, covers its script's basic characters and has the layout features it needs. |
 | `docs/integration.md` | How an app uses craft-fonts as a fully optional build input. |
 
 ### Fonts
@@ -37,8 +39,10 @@ This library is meant to have the following:
 | Shippori Mincho | Regular | Japanese document text (serif) | OFL-1.1 |
 | BIZ UDMincho | Regular | Japanese document text (serif) | OFL-1.1 |
 | Noto Sans CJK SC | Regular | Simplified Chinese UI and document text (sans) | OFL-1.1 |
+| Noto Sans CJK TC | Regular | Traditional Chinese (Taiwan) UI and document text (sans) | OFL-1.1 |
 | Noto Sans Arabic | Regular (variable: wdth, wght) | Arabic UI and document text (sans) | OFL-1.1 |
 | Noto Sans Thai | Regular (variable: wdth, wght) | Thai UI and document text (sans) | OFL-1.1 |
+| Noto Sans Lao | Regular (variable: wdth, wght) | Lao UI and document text (sans) | OFL-1.1 |
 | Noto Sans Georgian | Regular (variable: wdth, wght) | Georgian UI and document text (sans) | OFL-1.1 |
 | NanumGothic | Regular | Korean UI and document text | OFL-1.1 |
 | Noto Sans Symbols | Regular (variable: wght) | UI key/modifier symbols (`⌃`, arrows) | OFL-1.1 |
@@ -53,14 +57,45 @@ This library is meant to have the following:
 | Noto Sans Telugu | Regular (variable: wdth, wght) | Telugu UI and document text (sans) | OFL-1.1 |
 | Noto Sans Kannada | Regular (variable: wdth, wght) | Kannada UI and document text (sans) | OFL-1.1 |
 | Noto Sans Malayalam | Regular (variable: wdth, wght) | Malayalam UI and document text (sans) | OFL-1.1 |
+| Noto Sans Armenian | Regular (variable: wdth, wght) | Armenian UI and document text (sans) | OFL-1.1 |
+| Noto Sans Ethiopic | Regular (variable: wdth, wght) | Ethiopic (Amharic, Tigrinya) UI and document text (sans) | OFL-1.1 |
+| Noto Color Emoji | Regular (COLRv1 colour vector glyphs) | Colour emoji | OFL-1.1 |
+| Noto Emoji | Regular (variable: wght) | Monochrome emoji, the last emoji fallback | OFL-1.1 |
+| Noto Sans Math | Regular | Math symbols; the return, tab and page key arrows (`↩`, `↵`, `⇥`, `⇤`, `⇞`, `⇟`) | OFL-1.1 |
 | Noto Sans Myanmar | Regular (static) | Myanmar document text | OFL-1.1 |
 | LXGW WenKai Lite | Regular (static) | Native-only opt-in Simplified Chinese fallback (Kai) | OFL-1.1 |
+
+### Interface faces (`fonts/ui/`)
+
+Each CJK script has one interface face, marked `ui` in the manifest. Apps embed it for interface
+text through craft-libs' `craft-fonts-build`, whose `subset_to` cuts it to the characters of the
+app's translation catalogs at build time: 2.7 MB (TextureCraft's catalogs) to 4.0 MB (VectorCraft's) for all five.
+Text outside the catalogs (what users type, file names, font names) falls back to other fonts.
+
+| Family | For | File | Source |
+|---|---|---|---|
+| Noto Sans SC UI | Simplified Chinese (`Hans`) | `fonts/ui/NotoSansSCUI-Regular.ttf`, 10.2 MB | Noto Sans SC Regular (`SubsetOTF`) |
+| Noto Sans TC UI | Traditional Chinese, Taiwan forms (`Hant`) | `fonts/ui/NotoSansTCUI-Regular.ttf`, 6.9 MB | Noto Sans TC Regular (`SubsetOTF`) |
+| Noto Sans HK UI | Traditional Chinese, Hong Kong forms (`Hant-HK`) | `fonts/ui/NotoSansHKUI-Regular.ttf`, 6.9 MB | Noto Sans HK Regular (`SubsetOTF`) |
+| Noto Sans KR UI | Korean (`Kore`) | `fonts/ui/NotoSansKRUI-Regular.ttf`, 5.9 MB | Noto Sans KR Regular (`SubsetOTF`) |
+| BIZ UDPGothic | Japanese (`Jpan`) | `fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf`, 4.7 MB | the Regular above, unchanged |
+
+The same Han character is drawn differently in mainland China, Taiwan, Hong Kong, Japan and Korea,
+so each region has its own face.
+
+The four Noto faces are the noto-cjk regional Regulars with their CFF outlines converted to
+TrueType quadratics (cu2qu, within 1 font unit). They keep every glyph and layout feature (vertical
+forms, `locl`) and are renamed "<family> UI". To regenerate them and their manifest lines:
+
+```sh
+tools/ui-sources   # downloads the pinned sources to ~/.cache/craft-fonts-src; same bytes on every run
+```
 
 ### Latin presentation fonts (`fonts/latin-manifest.txt`, opt-in)
 
 These are not part of the default `FONTS` table or `embed` payload. Apps opt in by reading the
 second manifest in their own `build.rs` (see [`docs/integration.md`](docs/integration.md)).
-The central catalog is 16 families, 51 faces, about 19.5 MiB (20,417,364 bytes of font files).
+The central catalog is 18 families, 58 faces, about 20.6 MiB (21,566,012 bytes of font files).
 "Variable" means one variable-font file (weight axis, some also width or optical size) per
 upright/italic.
 
@@ -82,17 +117,19 @@ upright/italic.
 | Playfair Display | Variable, Italic Variable | Headings (display serif) | OFL-1.1 |
 | Poppins | Regular, Bold, Italic | Headings (geometric sans) | OFL-1.1 |
 | Nunito Sans | Variable, Italic Variable | Presentation text (sans) | OFL-1.1 |
+| Noto Sans | Regular, Condensed SemiBold | UI text (humanist sans; ChatCraft Neo's interface font); narrow UI labels, such as document tab titles | OFL-1.1 |
+| Figtree | Regular, Italic, SemiBold, Bold, Variable | UI and document text (geometric sans; FigCraft's interface font) | OFL-1.1 |
 
 The eight Adobe-authored Source Sans 3 / Source Serif 4 faces stay in this central catalog for
 provenance and reuse. Native consumers that must not embed Adobe fonts filter those two families,
-leaving the 43 permitted Latin faces; DeckCraft already filters them and FigCraft adds the same
+leaving the 49 permitted Latin faces; DeckCraft already filters them and FigCraft adds the same
 family filter in its own build. The catalog and its hashes do not depend on any consumer filter.
 
 ## How the apps use it
 
 **Fully optional, never required.** The apps don't list craft-fonts in `Cargo.toml` (Cargo would
 fetch it for every build). Building with `CRAFT_FONTS_DIR=<path to this checkout>` makes an app
-embed the fonts in `fonts/manifest.txt`; without it, the app builds and runs as before. Release
+embed fonts from `fonts/manifest.txt`; without it, the app builds and runs as before. Release
 builds check out a pinned commit of this repo and set the option. Apps that explicitly opt in may
 also read `fonts/latin-manifest.txt` (the full Latin catalog, filtered by the consumer) and, on
 native builds only, `fonts/simplified-chinese-manifest.txt`. Neither is in the default set; only

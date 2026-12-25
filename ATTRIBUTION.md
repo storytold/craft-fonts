@@ -4,7 +4,10 @@ Every font in `fonts/`, with its source and licence. The files are byte-identica
 upstream sources (checked by `craft-fonts-tests`, which verifies each SHA-256 in the manifest that
 lists it: `fonts/manifest.txt` for the default embedded set, `fonts/latin-manifest.txt` for the
 opt-in Latin presentation faces, and `fonts/simplified-chinese-manifest.txt` for the opt-in
-native-only Simplified Chinese face).
+native-only Simplified Chinese face), except the CJK interface faces in `fonts/ui/`:
+`tools/ui-sources` converts the pinned sources listed here from CFF to TrueType outlines, keeping
+every glyph and layout feature, and adds " UI" to the family name. The noto-cjk licence reserves no
+font names.
 
 | File | Family / style | Author | Source (pinned) | Licence |
 |---|---|---|---|---|
@@ -13,8 +16,10 @@ native-only Simplified Chinese face).
 | `fonts/biz-ud-pgothic/BIZUDPGothic-Bold.ttf` | BIZ UDPGothic Bold | The BIZ UDGothic Project Authors (Morisawa Inc.) | [googlefonts/morisawa-biz-ud-gothic@18934af](https://github.com/googlefonts/morisawa-biz-ud-gothic/tree/18934af56b9c003ca58c54bffbf226848cb11032) | OFL-1.1 (`fonts/biz-ud-pgothic/OFL.txt`) |
 | `fonts/biz-ud-mincho/BIZUDMincho-Regular.ttf` | BIZ UDMincho Regular | The BIZ UDMincho Project Authors (Morisawa Inc., design TypeBank Co., Ltd.) | [google/fonts@63833b7](https://github.com/google/fonts/tree/63833b7d10bb1f86a8f0b91cba2d3ae1f68d1aa3/ofl/bizudmincho) | OFL-1.1 (`fonts/biz-ud-mincho/OFL.txt`) |
 | `fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf` | Noto Sans CJK SC Regular | The Noto Project Authors (Adobe, Google) | [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese) | OFL-1.1 (`fonts/noto-sans-cjk-sc/OFL.txt`) |
+| `fonts/noto-sans-cjk-tc/NotoSansCJKtc-Regular.otf` | Noto Sans CJK TC Regular | The Noto Project Authors (Adobe, Google) | [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/TraditionalChinese) | OFL-1.1 (`fonts/noto-sans-cjk-tc/OFL.txt`) |
 | `fonts/noto-sans-arabic/NotoSansArabic.ttf` | Noto Sans Arabic (variable) | The Noto Project Authors | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/notosansarabic) | OFL-1.1 (`fonts/noto-sans-arabic/OFL.txt`) |
 | `fonts/noto-sans-thai/NotoSansThai.ttf` | Noto Sans Thai (variable) | The Noto Project Authors | [google/fonts@8b0a1d0](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosansthai) | OFL-1.1 (`fonts/noto-sans-thai/OFL.txt`) |
+| `fonts/noto-sans-lao/NotoSansLao.ttf` | Noto Sans Lao (variable) | The Noto Project Authors | [google/fonts@8b0a1d0](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosanslao) | OFL-1.1 (`fonts/noto-sans-lao/OFL.txt`) |
 | `fonts/noto-sans-georgian/NotoSansGeorgian.ttf` | Noto Sans Georgian (variable) | The Noto Project Authors | [google/fonts@8b0a1d0](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notosansgeorgian) | OFL-1.1 (`fonts/noto-sans-georgian/OFL.txt`) |
 | `fonts/nanum-gothic/NanumGothic-Regular.ttf` | NanumGothic Regular | NHN Corporation; Sandoll Communications | [google/fonts@bd8f81d](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/nanumgothic) | OFL-1.1 (`fonts/nanum-gothic/OFL.txt`) |
 | `fonts/noto-sans-symbols/NotoSansSymbols.ttf` | Noto Sans Symbols Regular | The Noto Project Authors | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notosanssymbols) | OFL-1.1 (`fonts/noto-sans-symbols/OFL.txt`) |
@@ -29,13 +34,22 @@ native-only Simplified Chinese face).
 | `fonts/noto-sans-telugu/NotoSansTelugu.ttf` | Noto Sans Telugu (variable) | The Noto Project Authors | [google/fonts@bd8f81d](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanstelugu) | OFL-1.1 (`fonts/noto-sans-telugu/OFL.txt`) |
 | `fonts/noto-sans-kannada/NotoSansKannada.ttf` | Noto Sans Kannada (variable) | The Noto Project Authors | [google/fonts@bd8f81d](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanskannada) | OFL-1.1 (`fonts/noto-sans-kannada/OFL.txt`) |
 | `fonts/noto-sans-malayalam/NotoSansMalayalam.ttf` | Noto Sans Malayalam (variable) | The Noto Project Authors | [google/fonts@bd8f81d](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansmalayalam) | OFL-1.1 (`fonts/noto-sans-malayalam/OFL.txt`) |
+| `fonts/noto-sans-armenian/NotoSansArmenian.ttf` | Noto Sans Armenian (variable) | The Noto Project Authors | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notosansarmenian) | OFL-1.1 (`fonts/noto-sans-armenian/OFL.txt`) |
+| `fonts/noto-sans-ethiopic/NotoSansEthiopic.ttf` | Noto Sans Ethiopic (variable) | The Noto Project Authors | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notosansethiopic) | OFL-1.1 (`fonts/noto-sans-ethiopic/OFL.txt`) |
+| `fonts/noto-color-emoji/Noto-COLRv1.ttf` | Noto Color Emoji (COLRv1) | Google | [googlefonts/noto-emoji@e20cbc2](https://github.com/googlefonts/noto-emoji/tree/e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e/2D/fonts) (release v2026-09-24-unicode18_0) | OFL-1.1 (`fonts/noto-color-emoji/OFL.txt`) |
+| `fonts/noto-emoji/NotoEmoji.ttf` | Noto Emoji (variable) | Google | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notoemoji) | OFL-1.1 (`fonts/noto-emoji/OFL.txt`) |
+| `fonts/noto-sans-math/NotoSansMath-Regular.ttf` | Noto Sans Math Regular | The Noto Project Authors | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notosansmath) | OFL-1.1 (`fonts/noto-sans-math/OFL.txt`) |
+| `fonts/ui/NotoSansSCUI-Regular.ttf` | Noto Sans SC UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/SC) `NotoSansSC-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
+| `fonts/ui/NotoSansTCUI-Regular.ttf` | Noto Sans TC UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/TC) `NotoSansTC-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
+| `fonts/ui/NotoSansHKUI-Regular.ttf` | Noto Sans HK UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/HK) `NotoSansHK-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
+| `fonts/ui/NotoSansKRUI-Regular.ttf` | Noto Sans KR UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/KR) `NotoSansKR-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
 | `fonts/noto-sans-myanmar/NotoSansMyanmar-Regular.ttf` | Noto Sans Myanmar Regular | The Noto Project Authors | [notofonts/myanmar NotoSansMyanmar-v2.107](https://github.com/notofonts/myanmar/releases/tag/NotoSansMyanmar-v2.107) | OFL-1.1 (`fonts/noto-sans-myanmar/OFL.txt`) |
 | `fonts/lxgw-wenkai-lite/LXGWWenKaiLite-Regular.ttf` | LXGW WenKai Lite Regular | LXGW / Luo Xia Gu Wu; derived from Fontworks Klee One | [lxgw/LxgwWenKai-Lite v1.530](https://github.com/lxgw/LxgwWenKai-Lite/releases/tag/v1.530) | OFL-1.1 (`fonts/lxgw-wenkai-lite/OFL.txt`) |
 
 The OFL allows these fonts to be bundled, embedded and redistributed with software, provided the
 licence text travels with them and the fonts are not sold on their own. "Shippori Mincho",
 "BIZ UD", "Noto" and "LXGW WenKai Lite" are the authors' names for their fonts; we use the files
-unmodified. LXGW WenKai Lite's upstream OFL reserves the names 霞鹜, 霞鶩, 落霞孤鹜, 落霞孤鶩 and
+unmodified, apart from the converted interface faces in `fonts/ui/`. LXGW WenKai Lite's upstream OFL reserves the names 霞鹜, 霞鶩, 落霞孤鹜, 落霞孤鶩 and
 LXGW; the bundled release member and Klee-One copyright notice stay byte-identical to upstream.
 
 The Symbols variable font keeps its upstream bytes; only its filename changes from
@@ -43,7 +57,7 @@ The Symbols variable font keeps its upstream bytes; only its filename changes fr
 
 ## Latin presentation fonts (`fonts/latin-manifest.txt`)
 
-Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 16 families and 51 faces, about 19.5 MiB (20,417,364 bytes of font files). All are OFL-1.1.
+Opt-in fonts for UI, presentation and document apps (see `docs/integration.md`): 18 families and 58 faces, about 20.6 MiB (21,566,012 bytes of font files). All are OFL-1.1.
 Variable-font files are renamed without their `[axes]` suffix (e.g. `Montserrat[wght].ttf` is
 `Montserrat.ttf`); each licence file is the upstream licence text (upstream `LICENSE.txt`,
 `LICENSE` or `LICENSE.md` for Inter, Liberation and Source) saved as `OFL.txt`. Font files are
@@ -102,9 +116,16 @@ byte-identical to upstream.
 | `fonts/poppins/Poppins-Italic.ttf` | Poppins Italic | The Poppins Project Authors (Indian Type Foundry) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/poppins) | OFL-1.1 (`fonts/poppins/OFL.txt`) |
 | `fonts/nunito-sans/NunitoSans.ttf` | Nunito Sans (variable) | The Nunito Sans Project Authors (Fonthausen) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/nunitosans) | OFL-1.1 (`fonts/nunito-sans/OFL.txt`) |
 | `fonts/nunito-sans/NunitoSans-Italic.ttf` | Nunito Sans Italic (variable) | The Nunito Sans Project Authors (Fonthausen) | [google/fonts@7085eb8](https://github.com/google/fonts/tree/7085eb89a950e85db5b166b7a58d414544b4140c/ofl/nunitosans) | OFL-1.1 (`fonts/nunito-sans/OFL.txt`) |
+| `fonts/noto-sans/NotoSans-Regular.ttf` | Noto Sans Regular | The Noto Project Authors | [notofonts/latin-greek-cyrillic NotoSans-v2.015 release](https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip) (`NotoSans/unhinted/ttf/NotoSans-Regular.ttf`) | OFL-1.1 (`fonts/noto-sans/OFL.txt`) |
+| `fonts/noto-sans-condensed/NotoSans-CondensedSemiBold.ttf` | Noto Sans Condensed SemiBold | The Noto Project Authors | [notofonts/latin-greek-cyrillic NotoSans-v2.015 release](https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip) (`NotoSans/unhinted/ttf/NotoSans-CondensedSemiBold.ttf`) | OFL-1.1 (`fonts/noto-sans-condensed/OFL.txt`) |
+| `fonts/figtree/Figtree-Regular.ttf` | Figtree Regular | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Regular.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
+| `fonts/figtree/Figtree-Italic.ttf` | Figtree Italic | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Italic.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
+| `fonts/figtree/Figtree-SemiBold.ttf` | Figtree SemiBold | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-SemiBold.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
+| `fonts/figtree/Figtree-Bold.ttf` | Figtree Bold | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/ttf) (`fonts/ttf/Figtree-Bold.ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
+| `fonts/figtree/Figtree.ttf` | Figtree (variable) | The Figtree Project Authors (Erik Kennedy) | [erikdkennedy/figtree@032dfa7](https://github.com/erikdkennedy/figtree/tree/032dfa7fe219ef3a02890d6d3add84eacc9aebfe/fonts/variable) (`fonts/variable/Figtree[wght].ttf`) | OFL-1.1 (`fonts/figtree/OFL.txt`) |
 
 "Inter", "Carlito", "Caladea", "Liberation", "Source", "Montserrat", "Lato", "Open Sans", "Roboto",
-"Merriweather", "Playfair Display", "Poppins" and "Nunito Sans" are the authors' names for their
+"Merriweather", "Playfair Display", "Poppins", "Nunito Sans", "Noto" and "Figtree" are the authors' names for their
 fonts (several are Reserved Font Names under the OFL); we use the files unmodified. Carlito,
 Caladea and Liberation are metric-compatible with Calibri, Cambria, Arial, Times New Roman and
 Courier New; those names are trademarks of their owners and are used only to describe
@@ -112,6 +133,6 @@ compatibility.
 
 The eight **Adobe-authored** Source Sans 3 and Source Serif 4 faces remain in this central catalog
 for provenance and reuse, but consumers that must not embed Adobe fonts filter those two families
-(8 of the 51 faces, 2,594,420 bytes) and keep the remaining 43. DeckCraft already applies that
+(8 of the 58 faces, 2,594,420 bytes) and keep the remaining 50. DeckCraft already applies that
 filter; FigCraft adds it in its own build. Filtering is a consumer obligation and does not change
 the manifest or these pinned hashes.
