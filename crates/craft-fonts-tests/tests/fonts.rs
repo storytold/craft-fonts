@@ -2394,10 +2394,23 @@ fn myanmar_licence_matches_its_hash() {
 /// must keep the substitution and positioning tables that do it. This is table and glyph
 /// coverage, not proof of shaping; apps test their own shaping path.
 #[test]
-fn myanmar_keeps_its_shaping_tables_and_draws_a_sample() {
+fn myanmar_is_static_keeps_its_shaping_tables_and_draws_a_sample() {
     let f = face("Noto Sans Myanmar");
     let data = bytes(f);
     let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+    // A single static Regular: a variable font's default instance could be another weight.
+    for (name, table) in [
+        ("fvar", font.fvar().map(|_| ())),
+        ("STAT", font.stat().map(|_| ())),
+    ] {
+        assert!(
+            matches!(table, Err(ReadError::TableIsMissing(_))),
+            "{}: expected no {name} table",
+            f.file
+        );
+    }
+    let os2 = font.os2().unwrap_or_else(|e| panic!("{}: {e}", f.file));
+    assert_eq!(os2.us_weight_class(), 400, "{}: OS/2 weight", f.file);
     assert!(font.gsub().is_ok(), "{}: no GSUB", f.file);
     assert!(font.gpos().is_ok(), "{}: no GPOS", f.file);
     assert!(
