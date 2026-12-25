@@ -2223,11 +2223,35 @@ fn ui_basic_set(script: &str) -> Option<String> {
     }
 }
 
-/// Each interface face (`role` `ui`) is a TrueType-outline face, because the apps' build-time
-/// subsetter cuts CFF faces wrongly; covers its script's basic set; and keeps the layout features
-/// interface text needs. Every CJK script has one.
+/// A TrueType renderer places an outline so that its left edge (`xMin`) sits at the left side
+/// bearing, so a converted glyph whose bearing kept the source's value is drawn shifted.
+fn assert_drawn_at_side_bearing(font: &FontRef<'_>, file: &str, text: &str) {
+    let hmtx = font.hmtx().unwrap_or_else(|e| panic!("{file}: hmtx: {e}"));
+    let loca = font
+        .loca(None)
+        .unwrap_or_else(|e| panic!("{file}: loca: {e}"));
+    let glyf = font.glyf().unwrap_or_else(|e| panic!("{file}: glyf: {e}"));
+    for c in text.chars() {
+        let Some(id) = font.charmap().map(c) else {
+            panic!("{file}: no glyph for {c:?}");
+        };
+        let glyph = loca
+            .get_glyf(id, &glyf)
+            .unwrap_or_else(|e| panic!("{file}: {c:?}: {e}"));
+        assert_eq!(
+            hmtx.side_bearing(id),
+            glyph.map(|g| g.x_min()),
+            "{file}: {c:?} is not drawn at its side bearing"
+        );
+    }
+}
+
+/// Each interface face (`role` `ui`) is a TrueType-outline face, as craft-fonts-build defines the
+/// role; draws its script's basic set; and keeps the layout features interface text needs. Every CJK
+/// script has exactly one, and only the main manifest has roles.
 #[test]
 fn ui_faces_are_glyf_sources_for_their_script() {
+    assert!(LATIN_FONTS.iter().all(|f| f.role.is_none()));
     let ui: Vec<&Font> = FONTS.iter().filter(|f| f.role == Some(ROLE_UI)).collect();
     let mut scripts = std::collections::BTreeSet::new();
     for f in ui {
@@ -2251,7 +2275,11 @@ fn ui_faces_are_glyf_sources_for_their_script() {
                 f.family,
                 missing.chars().count()
             );
-            scripts.insert(*script);
+            for c in set.chars() {
+                assert_glyph_outline(&font, f.file, c);
+            }
+            assert_drawn_at_side_bearing(&font, f.file, &set);
+            assert!(scripts.insert(*script), "two interface faces for {script}");
             sets += 1;
         }
         assert!(
@@ -2260,6 +2288,8 @@ fn ui_faces_are_glyf_sources_for_their_script() {
             f.file,
             f.scripts
         );
+        // Conversion from cubics moves the bounds of rounded shapes such as these most.
+        assert_drawn_at_side_bearing(&font, f.file, "くぐ");
         let tags: Vec<String> = font
             .gsub()
             .and_then(|g| g.feature_list())

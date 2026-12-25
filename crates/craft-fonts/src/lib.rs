@@ -1,7 +1,7 @@
 //! The Crafting Apps' shared font assets.
 //!
 //! The fonts live in this repository's `fonts/` directory and are listed in two manifests with
-//! the same format: `fonts/manifest.txt` (the fonts every app embeds) and
+//! the same format: `fonts/manifest.txt` (the default fonts) and
 //! `fonts/latin-manifest.txt` (opt-in Latin presentation fonts). This crate exposes them
 //! ([`FONTS`], [`LATIN_FONTS`]), finds a craft-fonts checkout at run time ([`dir_from_env`]), loads
 //! fonts from one ([`load`], [`load_latin`]), and with the `embed` / `embed-latin` features

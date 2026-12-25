@@ -23,7 +23,8 @@ CRAFT_FONTS_DIR=$PWD/../craft-fonts cargo build --release
 
 - **Unset** (the default): nothing changes. The app uses its own bundled fonts and system fonts.
 - **Set to a craft-fonts checkout:** the app's `build.rs` reads `fonts/manifest.txt` and embeds
-  the fonts it lists, except the sources in `fonts/ui/`, which are embedded only as cuts.
+  fonts it lists. The recipe below takes all of them except the sources in `fonts/ui/`, which are
+  meant to be embedded only as [cuts](#interface-faces-role--ui).
 - **Set but not a checkout** (no manifest, missing file): the build prints a `cargo::warning` and
   carries on without craft-fonts, unless `CRAFT_FONTS_REQUIRED=1` is also set, which turns it
   into a build error. Release workflows set both, so a release can't silently ship without them.
@@ -298,8 +299,8 @@ the manifest.
   `Embed::new().subset_to(catalogs)`: 2.7 MB (TextureCraft's catalogs) to 4.0 MB (VectorCraft's) for all five.
   Put the face for the UI language first among the CJK faces, so each region gets its own Han forms.
 - **`Embed::new()` without `subset_to` or `for_ui`** leaves out every face with the role `ui`,
-  BIZ UDPGothic Regular included. An app that wants that face whole names it in
-  `Embed::documents(&["BIZ UDPGothic"])`.
+  BIZ UDPGothic Regular included. An app that wants that face whole embeds it in a second table
+  with `Embed::documents(&["BIZ UDPGothic"])`, which brings the Bold too unless a `filter` drops it.
 - **Text outside the catalogs** (what users type, file names, font names) can use characters the
   cuts lack. Fall back to other fonts for those at run time.
 - **Document text** needs full CJK faces, which the interface faces don't replace: `Noto Sans CJK
@@ -309,7 +310,7 @@ The four Noto faces come from the noto-cjk regional Regulars, with their CFF out
 TrueType quadratics. `tools/ui-sources` regenerates them and their manifest lines.
 `craft-fonts-tests` checks that each interface face is TrueType, covers its script's basic
 characters (kana; the first 3,500 Han of GB 2312 or Big5 level 1; the 2,350 KS X 1001 Hangul
-syllables) and has `vert`, and that the Noto faces have `locl`.
+syllables) with outlines at their side bearings and has `vert`, and that the Noto faces have `locl`.
 
 ## Releases and licences
 

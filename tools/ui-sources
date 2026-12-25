@@ -9,8 +9,8 @@
 
 Downloads the pinned noto-cjk sources into DIR (default $CRAFT_FONTS_SRC or
 ~/.cache/craft-fonts-src) and checks their SHA-256. Each source is a CFF OpenType face; this
-converts its outlines to TrueType (glyf) quadratics with cu2qu, because the apps' build-time
-subsetter cuts glyf faces correctly and CFF ones not. Each face is renamed to "<family> UI".
+converts its outlines to TrueType (glyf) quadratics with cu2qu, the format craft-fonts-build defines
+for faces with the role `ui`, and renames it to "<family> UI".
 The output is the same bytes on every run.
 """
 
@@ -105,12 +105,24 @@ def to_glyf(font: TTFont) -> None:
     font["glyf"] = glyf = newTable("glyf")
     glyf.glyphOrder = glyph_order
     glyf.glyphs = glyphs
+    vorg = font["VORG"]
     # VORG is CFF-only (glyf faces take the vertical origin from vmtx and the bounding box), and
     # the DSIG signature no longer matches the changed face.
     for tag in ("CFF ", "VORG", "DSIG"):
         if tag in font:
             del font[tag]
     glyf.compile(font)
+    # TrueType places an outline by its side bearings (lsb = xMin, tsb = vertical origin - yMax), and
+    # the quadratics' control points can lie outside the source's bounds.
+    for name in glyph_order:
+        glyph = glyf[name]
+        if glyph.numberOfContours == 0:
+            continue
+        advance, _ = font["hmtx"][name]
+        font["hmtx"][name] = (advance, glyph.xMin)
+        advance, _ = font["vmtx"][name]
+        origin = vorg.VOriginRecords.get(name, vorg.defaultVertOriginY)
+        font["vmtx"][name] = (advance, origin - glyph.yMax)
     font["maxp"] = maxp = newTable("maxp")
     maxp.tableVersion = 0x00010000
     for attr in (
@@ -163,7 +175,9 @@ def convert(src: Path, out: Path, family: str) -> None:
         sys.exit(f"ui-sources: {src} is not a CFF face")
     to_glyf(font)
     rename(font, family)
-    font.save(str(out))
+    tmp = out.with_suffix(".part")
+    font.save(str(tmp))
+    tmp.replace(out)
 
 
 def manifest_line(family, file, scripts, source, digest) -> str:
@@ -189,7 +203,9 @@ def main() -> int:
         else:
             lines.append(line)
         print(f"{file}: {out.stat().st_size} bytes")
-    MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp = MANIFEST.with_suffix(".part")
+    tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tmp.replace(MANIFEST)
     return 0
 
 
