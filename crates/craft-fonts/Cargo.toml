@@ -9,9 +9,9 @@ rust-version.workspace = true
 publish = false
 
 [features]
-# Compile every font in fonts/manifest.txt into the binary (about 47.9 MiB).
+# Compile every font in fonts/manifest.txt into the binary (about 101.2 MiB).
 embed = []
-# Compile every font in fonts/latin-manifest.txt into the binary (about 19.9 MiB).
+# Compile every font in fonts/latin-manifest.txt into the binary (about 20.6 MiB).
 embed-latin = []
 
 [lints]

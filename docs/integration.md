@@ -2,7 +2,8 @@
 
 craft-fonts is a **fully optional** source of fonts. An app must build, test and run without it;
 with it, the app embeds the fonts listed in `fonts/manifest.txt` and uses them (today: Japanese,
-Korean, Hebrew, Indian-script and UI-symbol fallback). A native consumer may additionally opt in to
+Korean, Hebrew, Indian-script, Armenian, Ethiopic, emoji and UI-symbol fallback, and
+[CJK interface faces](#interface-faces-role--ui)). A native consumer may additionally opt in to
 `fonts/simplified-chinese-manifest.txt` for the LXGW WenKai Lite Simplified Chinese fallback; that
 manifest is never part of the default set or a wasm build.
 
@@ -22,7 +23,8 @@ CRAFT_FONTS_DIR=$PWD/../craft-fonts cargo build --release
 
 - **Unset** (the default): nothing changes. The app uses its own bundled fonts and system fonts.
 - **Set to a craft-fonts checkout:** the app's `build.rs` reads `fonts/manifest.txt` and embeds
-  every font it lists.
+  fonts it lists. The recipe below takes all of them except the sources in `fonts/ui/`, which are
+  meant to be embedded only as [cuts](#interface-faces-role--ui).
 - **Set but not a checkout** (no manifest, missing file): the build prints a `cargo::warning` and
   carries on without craft-fonts, unless `CRAFT_FONTS_REQUIRED=1` is also set, which turns it
   into a build error. Release workflows set both, so a release can't silently ship without them.
@@ -87,6 +89,10 @@ fn craft_fonts(dir: &std::path::Path) -> Result<String, String> {
         let [family, style, file, scripts, ..] = f.as_slice() else {
             return Err(format!("malformed manifest line: {line}"));
         };
+        // Sources of the interface faces, 6-10 MB each: craft-fonts-build embeds cuts of them.
+        if file.starts_with("fonts/ui/") {
+            continue;
+        }
         if wasm && !WEB_FONTS.contains(&(*family, *style)) {
             continue;
         }
@@ -133,7 +139,7 @@ app was built without craft-fonts. Code that uses it must work when it is empty.
 ## Optional: the Latin presentation fonts (`fonts/latin-manifest.txt`)
 
 `fonts/latin-manifest.txt` is a **second, opt-in manifest** in exactly the same format as
-`fonts/manifest.txt` (same 8 fields, same parser in `crates/craft-fonts/src/parse.rs`). It lists
+`fonts/manifest.txt` (the same first 8 fields and no role, same parser in `crates/craft-fonts/src/parse.rs`). It lists
 the Latin presentation catalog: Inter, the metric-compatible Office substitutes (Carlito for
 Calibri, Caladea for Cambria, Liberation Sans / Serif / Mono for Arial / Times New Roman /
 Courier New), Source Sans 3, Source Serif 4, Montserrat, Lato, Open Sans, Roboto, Merriweather,
@@ -194,7 +200,7 @@ const MANIFESTS: &[(&str, &[(&str, &str)])] = &[
 
 ## Optional native-only manifest
 
-`fonts/simplified-chinese-manifest.txt` uses the same eight-field format and parser, but it is a
+`fonts/simplified-chinese-manifest.txt` uses the same format and parser, without roles, but it is a
 separate opt-in input. Read it only for non-wasm builds, after the main manifest has been parsed:
 
 - **Native builds only.** Never read it from a wasm branch and never add its row to `WEB_FONTS`.
@@ -246,7 +252,7 @@ one static weight-400 face without `fvar`/`avar`/`STAT`, outlines for `简体中
   document's requested font and the app's existing fallback faces. Preserve the app's asset
   exclusions, and do not treat a script tag as proof that every character in that script exists.
 - **Web (wasm32):** the recipe uses a fixed allowlist. Never embed the whole manifest: the
-  current faces together are roughly 47.9 MiB (50.3 MB), over typical per-file hosting limits.
+  faces outside `fonts/ui/` are together about 72.8 MiB (76.3 MB), over typical per-file hosting limits.
   Measure the raw bytes of each allowlisted font, plus raw and compressed wasm before and after,
   against the consumer's actual web gate. Do not call the result "within budget" without a named
   number and a real check. GridCraft's decision is documented in
@@ -273,6 +279,39 @@ one static weight-400 face without `fvar`/`avar`/`STAT`, outlines for `简体中
   glyph checks, substitute tofu comparisons, or use `allow_missing_glyphs()` to make acceptance
   pass.
 
+## Interface faces (`role` = `ui`)
+
+A manifest line may have a 9th field, `role`. `ui` marks the **interface face** of a CJK script: a
+full Regular face with TrueType outlines, which an app cuts to the characters of its own
+translation catalogs when it builds. Lines without a role have eight fields. A parser that takes
+the first eight fields and ignores the rest reads both; one that insists on exactly eight rejects
+the manifest.
+
+| Family | Scripts | UI language | Size in the repo |
+|---|---|---|---|
+| Noto Sans SC UI | `Hans` | zh-Hans, zh-CN, zh-SG | 10.2 MB |
+| Noto Sans TC UI | `Hant` | zh-Hant, zh-TW | 6.9 MB |
+| Noto Sans HK UI | `Hant-HK` | zh-HK, zh-MO | 6.9 MB |
+| Noto Sans KR UI | `Kore` | ko | 5.9 MB |
+| BIZ UDPGothic Regular | `Jpan`, `Latn` | ja | 4.7 MB |
+
+- **Interface text:** embed the `ui` faces with craft-libs' `craft-fonts-build` and
+  `Embed::new().subset_to(catalogs)`: 2.7 MB (TextureCraft's catalogs) to 4.0 MB (VectorCraft's) for all five.
+  Put the face for the UI language first among the CJK faces, so each region gets its own Han forms.
+- **`Embed::new()` without `subset_to` or `for_ui`** leaves out every face with the role `ui`,
+  BIZ UDPGothic Regular included. An app that wants that face whole embeds it in a second table
+  with `Embed::documents(&["BIZ UDPGothic"])`, which brings the Bold too unless a `filter` drops it.
+- **Text outside the catalogs** (what users type, file names, font names) can use characters the
+  cuts lack. Fall back to other fonts for those at run time.
+- **Document text** needs full CJK faces, which the interface faces don't replace: `Noto Sans CJK
+  SC`, `Noto Sans CJK TC`, `NanumGothic`, `Shippori Mincho` and `BIZ UDMincho`.
+
+The four Noto faces come from the noto-cjk regional Regulars, with their CFF outlines converted to
+TrueType quadratics. `tools/ui-sources` regenerates them and their manifest lines.
+`craft-fonts-tests` checks that each interface face is TrueType, covers its script's basic
+characters (kana; the first 3,500 Han of GB 2312 or Big5 level 1; the 2,350 KS X 1001 Hangul
+syllables) with outlines at their side bearings and has `vert`, and that the Noto faces have `locl`.
+
 ## Releases and licences
 
 The fonts are OFL-1.1: they can be embedded and redistributed, but the licence text must go with
@@ -297,7 +336,9 @@ craft-fonts' `ATTRIBUTION.md`.
 
 ## Adding a font
 
-1. Put the file and its licence under `fonts/<family>/`, from a pinned upstream commit.
+1. Put the file and its licence under `fonts/<family>/`, from a pinned upstream commit. A converted
+   interface face goes in `FACES` in `tools/ui-sources` instead, which writes the file and its
+   manifest line.
 2. Add a manifest line (with its SHA-256) and an `ATTRIBUTION.md` row. A Latin presentation face
    belongs in `fonts/latin-manifest.txt`; a face that only some native consumers should embed
    belongs in `fonts/simplified-chinese-manifest.txt`; neither belongs in the default
