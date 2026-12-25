@@ -191,10 +191,11 @@ def main() -> int:
     parser.add_argument("--cache", type=Path, default=Path(default))
     args = parser.parse_args()
 
+    for family, filename, _, region, digest in FACES:
+        convert(fetch(region, digest, args.cache), UI / filename, family)
     lines = MANIFEST.read_text(encoding="utf-8").splitlines()
-    for family, filename, scripts, region, digest in FACES:
+    for family, filename, scripts, region, _ in FACES:
         out = UI / filename
-        convert(fetch(region, digest, args.cache), out, family)
         file = out.relative_to(ROOT).as_posix()
         line = manifest_line(family, file, scripts, f"{NOTO_TREE}/{region}", sha256(out))
         at = [i for i, l in enumerate(lines) if f" | {file} | " in l]

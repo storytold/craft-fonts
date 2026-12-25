@@ -234,6 +234,15 @@ mod tests {
             parse_manifest(&format!("{line} | ui | x")),
             Err(ManifestError::FieldCount { line: 1, found: 10 })
         );
+        for unfinished in [format!("{line} | "), format!("{line} | ui | ")] {
+            assert_eq!(
+                parse_manifest(&unfinished),
+                Err(ManifestError::EmptyField {
+                    line: 1,
+                    field: "last"
+                })
+            );
+        }
     }
 
     #[test]

@@ -74,7 +74,7 @@ const FIELDS: [&str; 8] = [
 /// # Errors
 ///
 /// Returns `ManifestError::FieldCount` when a line has neither eight nor nine fields,
-/// `ManifestError::EmptyField` when a required field is empty, and
+/// `ManifestError::EmptyField` when a field is empty, and
 /// `ManifestError::BadSha256` when the digest is not 64 lower-case hexadecimal digits.
 pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
     let mut out = Vec::new();
@@ -83,6 +83,13 @@ pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
         let trimmed = raw.trim();
         if trimmed.is_empty() || trimmed.starts_with('#') {
             continue;
+        }
+        // Trimming the line takes the last separator's space, so it no longer splits there.
+        if trimmed.ends_with('|') {
+            return Err(ManifestError::EmptyField {
+                line,
+                field: "last",
+            });
         }
         let fields: Vec<&str> = trimmed.split(" | ").map(str::trim).collect();
         let (base, role) = match fields.split_at_checked(8) {
@@ -140,7 +147,7 @@ pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
             licence_file: (*licence_file).to_string(),
             sha256: (*sha256).to_string(),
             source: (*source).to_string(),
-            role: role.filter(|r| !r.is_empty()).map(str::to_string),
+            role: role.map(str::to_string),
         });
     }
     Ok(out)
