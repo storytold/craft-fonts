@@ -1,7 +1,7 @@
 //! The Crafting Apps' shared font assets.
 //!
 //! The fonts live in this repository's `fonts/` directory and are listed in two manifests with
-//! the same format: `fonts/manifest.txt` (the fonts every app embeds) and
+//! the same format: `fonts/manifest.txt` (the default fonts) and
 //! `fonts/latin-manifest.txt` (opt-in Latin presentation fonts). This crate exposes them
 //! ([`FONTS`], [`LATIN_FONTS`]), finds a craft-fonts checkout at run time ([`dir_from_env`]), loads
 //! fonts from one ([`load`], [`load_latin`]), and with the `embed` / `embed-latin` features
@@ -48,6 +48,8 @@ pub struct Font {
     pub sha256: &'static str,
     /// Pinned upstream source.
     pub source: &'static str,
+    /// `Some("ui")` for an interface face (see [`Entry::role`]).
+    pub role: Option<&'static str>,
 }
 
 include!(concat!(env!("OUT_DIR"), "/manifest.rs"));
@@ -57,6 +59,10 @@ pub const MANIFEST: &str = "fonts/manifest.txt";
 
 /// The opt-in Latin presentation-font manifest (same format), relative to a checkout.
 pub const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
+
+/// The role value of the interface faces: the CJK source faces an app embeds for its interface,
+/// after its build cuts them to the characters of its translation catalogs.
+pub const ROLE_UI: &str = "ui";
 
 /// The fonts in [`FONTS`] meant for an ISO 15924 script (e.g. `"Jpan"`), in manifest order.
 pub fn for_script(script: &str) -> impl Iterator<Item = &'static Font> + '_ {
@@ -210,6 +216,33 @@ mod tests {
             Err(ManifestError::BadSha256 { line: 1 })
         );
         assert_eq!(parse_manifest("# comment\n\n"), Ok(Vec::new()));
+    }
+
+    #[test]
+    fn the_ninth_field_is_the_role() {
+        let line = format!("A | B | f | Hans | OFL-1.1 | l | {} | s", "0".repeat(64));
+        let roles = |text: &str| -> Vec<Option<String>> {
+            parse_manifest(text)
+                .unwrap()
+                .into_iter()
+                .map(|e| e.role)
+                .collect()
+        };
+        assert_eq!(roles(&line), vec![None]);
+        assert_eq!(roles(&format!("{line} | ui")), vec![Some("ui".to_string())]);
+        assert_eq!(
+            parse_manifest(&format!("{line} | ui | x")),
+            Err(ManifestError::FieldCount { line: 1, found: 10 })
+        );
+        for unfinished in [format!("{line} | "), format!("{line} | ui | ")] {
+            assert_eq!(
+                parse_manifest(&unfinished),
+                Err(ManifestError::EmptyField {
+                    line: 1,
+                    field: "last"
+                })
+            );
+        }
     }
 
     #[test]
