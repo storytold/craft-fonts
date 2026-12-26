@@ -2373,6 +2373,7 @@ fn music_opt_in_row_matches_its_file_and_stays_out_of_the_default_set() {
         "{}: the file changed; update the music manifest only after checking the new upstream source",
         e.file
     );
+    assert_eq!(e.scripts, ["Zsym"], "{}: manifest scripts", e.file);
     assert_eq!(
         &data[..4],
         b"OTTO",
@@ -2413,6 +2414,15 @@ fn music_face_names_itself_and_draws_the_smufl_sample() {
         e.file,
         e.family
     );
+    assert_eq!(e.style, "Regular");
+    assert!(
+        font.fvar().is_err() && font.stat().is_err(),
+        "{}: expected one static face, without fvar or STAT",
+        e.file
+    );
+    let attributes = font.attributes();
+    assert_eq!(attributes.style, Style::Normal, "{}: style", e.file);
+    assert_eq!(attributes.weight, Weight::NORMAL, "{}: weight", e.file);
     for &c in SMUFL_SAMPLE {
         assert_glyph_outline(&font, &e.file, c);
     }
