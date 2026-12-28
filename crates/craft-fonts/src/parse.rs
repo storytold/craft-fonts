@@ -3,6 +3,8 @@
 //! and `fonts/simplified-chinese-manifest.txt`. Apps that read a manifest from their own
 //! `build.rs` can copy this file.
 
+use std::path::{Component, Path};
+
 /// One line of the manifest.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry {
@@ -36,6 +38,8 @@ pub enum ManifestError {
     EmptyField { line: usize, field: &'static str },
     /// The SHA-256 is not 64 lower-case hex digits.
     BadSha256 { line: usize },
+    /// A path field is absolute, has a platform prefix, or traverses directories.
+    UnsafePath { line: usize, field: &'static str },
 }
 
 impl std::fmt::Display for ManifestError {
@@ -51,6 +55,10 @@ impl std::fmt::Display for ManifestError {
             Self::BadSha256 { line } => write!(
                 f,
                 "manifest line {line}: sha256 must be 64 lower-case hex digits"
+            ),
+            Self::UnsafePath { line, field } => write!(
+                f,
+                "manifest line {line}: the {field} field must be a relative path confined to the repository"
             ),
         }
     }
@@ -69,12 +77,36 @@ const FIELDS: [&str; 8] = [
     "source",
 ];
 
+/// Return whether `raw` is a clean relative POSIX-style path with no absolute root,
+/// Windows drive/UNC prefix, backslash, NUL byte, empty segment, `.`, or `..` component.
+fn is_safe_relative_path(raw: &str) -> bool {
+    let bytes = raw.as_bytes();
+    if bytes.is_empty() || bytes.contains(&b'\0') || bytes.contains(&b'\\') || bytes[0] == b'/' {
+        return false;
+    }
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        return false;
+    }
+    if raw
+        .split('/')
+        .any(|seg| seg.is_empty() || seg == "." || seg == "..")
+    {
+        return false;
+    }
+    let path = Path::new(raw);
+    !path.is_absolute()
+        && path
+            .components()
+            .all(|component| matches!(component, Component::Normal(_)))
+}
+
 /// Parse the whole manifest. Blank lines and `#` comments are skipped; line numbers are 1-based.
 ///
 /// # Errors
 ///
 /// Returns `ManifestError::FieldCount` when a line has neither eight nor nine fields,
-/// `ManifestError::EmptyField` when a field is empty, and
+/// `ManifestError::EmptyField` when a field is empty,
+/// `ManifestError::UnsafePath` when `file` or `licence file` escapes the repository, and
 /// `ManifestError::BadSha256` when the digest is not 64 lower-case hexadecimal digits.
 pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
     let mut out = Vec::new();
@@ -125,6 +157,11 @@ pub fn parse_manifest(text: &str) -> Result<Vec<Entry>, ManifestError> {
         ]) {
             if value.is_empty() {
                 return Err(ManifestError::EmptyField { line, field: name });
+            }
+        }
+        for (name, value) in [("file", file), ("licence file", licence_file)] {
+            if !is_safe_relative_path(value) {
+                return Err(ManifestError::UnsafePath { line, field: name });
             }
         }
         if sha256.len() != 64

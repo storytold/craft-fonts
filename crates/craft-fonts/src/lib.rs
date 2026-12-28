@@ -149,11 +149,28 @@ pub fn load_manifest(dir: &Path, rel: &str) -> Result<Vec<(Entry, Vec<u8>)>, Loa
         error,
     })?;
     let entries = parse_manifest(&text).map_err(LoadError::Manifest)?;
+    let base = std::fs::canonicalize(dir).map_err(|error| LoadError::Io {
+        path: dir.to_path_buf(),
+        error,
+    })?;
     entries
         .into_iter()
         .map(|e| {
             let path = dir.join(&e.file);
-            std::fs::read(&path)
+            let canonical = std::fs::canonicalize(&path).map_err(|error| LoadError::Io {
+                path: path.clone(),
+                error,
+            })?;
+            if !canonical.starts_with(&base) {
+                return Err(LoadError::Io {
+                    path,
+                    error: std::io::Error::new(
+                        std::io::ErrorKind::PermissionDenied,
+                        "font path escapes checkout directory",
+                    ),
+                });
+            }
+            std::fs::read(&canonical)
                 .map(|bytes| (e, bytes))
                 .map_err(|error| LoadError::Io { path, error })
         })
@@ -246,6 +263,56 @@ mod tests {
     }
 
     #[test]
+    fn manifest_paths_must_be_safe_relative_paths() {
+        let sha = "0".repeat(64);
+        let line = |file: &str, licence_file: &str| {
+            format!("A | B | {file} | Latn | OFL-1.1 | {licence_file} | {sha} | s")
+        };
+
+        for valid in ["fonts/foo/Foo-Regular.ttf", "fonts/foo/foo..bar.ttf", "f"] {
+            assert!(
+                parse_manifest(&line(valid, "fonts/foo/OFL.txt")).is_ok(),
+                "{valid}"
+            );
+        }
+
+        for unsafe_path in [
+            "/etc/passwd",
+            "//server/share/font.ttf",
+            r"\etc\passwd",
+            r"\\server\share\font.ttf",
+            r"C:\Windows\Fonts\arial.ttf",
+            "C:/Windows/Fonts/arial.ttf",
+            "C:relative.ttf",
+            "../escape.ttf",
+            "fonts/../../escape.ttf",
+            "fonts/a/../b.ttf",
+            r"..\escape.ttf",
+            "./fonts/a.ttf",
+            "fonts/./a.ttf",
+            "..",
+            ".",
+        ] {
+            assert_eq!(
+                parse_manifest(&line(unsafe_path, "fonts/foo/OFL.txt")),
+                Err(ManifestError::UnsafePath {
+                    line: 1,
+                    field: "file",
+                }),
+                "file={unsafe_path:?}"
+            );
+            assert_eq!(
+                parse_manifest(&line("fonts/foo/Foo-Regular.ttf", unsafe_path)),
+                Err(ManifestError::UnsafePath {
+                    line: 1,
+                    field: "licence file",
+                }),
+                "licence_file={unsafe_path:?}"
+            );
+        }
+    }
+
+    #[test]
     fn a_missing_checkout_is_an_error() {
         assert!(matches!(
             load(Path::new("/nonexistent/craft-fonts")),
@@ -254,6 +321,33 @@ mod tests {
         assert!(matches!(
             load_latin(Path::new("/nonexistent/craft-fonts")),
             Err(LoadError::Io { .. })
+        ));
+    }
+
+    #[test]
+    fn load_manifest_rejects_traversal_entry() {
+        let base =
+            std::env::temp_dir().join(format!("craft-fonts-confinement-{}", std::process::id()));
+        let checkout = base.join("checkout");
+        let fonts_dir = checkout.join("fonts");
+        let _ = std::fs::remove_dir_all(&base);
+        std::fs::create_dir_all(&fonts_dir).unwrap();
+        let outside = base.join("escape.ttf");
+        std::fs::write(&outside, b"outside").unwrap();
+        let manifest = format!(
+            "A | B | ../escape.ttf | Latn | OFL-1.1 | fonts/OFL.txt | {} | s\n",
+            "0".repeat(64)
+        );
+        std::fs::write(fonts_dir.join("manifest.txt"), manifest).unwrap();
+
+        let err = load(&checkout).unwrap_err();
+        let _ = std::fs::remove_dir_all(&base);
+        assert!(matches!(
+            err,
+            LoadError::Manifest(ManifestError::UnsafePath {
+                line: 1,
+                field: "file",
+            })
         ));
     }
 
