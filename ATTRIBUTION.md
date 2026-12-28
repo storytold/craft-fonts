@@ -39,6 +39,7 @@ font names.
 | `fonts/noto-color-emoji/Noto-COLRv1.ttf` | Noto Color Emoji (COLRv1) | Google | [googlefonts/noto-emoji@e20cbc2](https://github.com/googlefonts/noto-emoji/tree/e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e/2D/fonts) (release v2026-09-24-unicode18_0) | OFL-1.1 (`fonts/noto-color-emoji/OFL.txt`) |
 | `fonts/noto-emoji/NotoEmoji.ttf` | Noto Emoji (variable) | Google | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notoemoji) | OFL-1.1 (`fonts/noto-emoji/OFL.txt`) |
 | `fonts/noto-sans-math/NotoSansMath-Regular.ttf` | Noto Sans Math Regular | The Noto Project Authors | [google/fonts@47d54ca](https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notosansmath) | OFL-1.1 (`fonts/noto-sans-math/OFL.txt`) |
+| `fonts/jetbrains-mono/JetBrainsMono-Regular.ttf` | JetBrains Mono Regular | The JetBrains Mono Project Authors | [JetBrains/JetBrainsMono v2.304 release](https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip) (`fonts/ttf/JetBrainsMono-Regular.ttf`) | OFL-1.1 (`fonts/jetbrains-mono/OFL.txt`) |
 | `fonts/ui/NotoSansSCUI-Regular.ttf` | Noto Sans SC UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/SC) `NotoSansSC-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
 | `fonts/ui/NotoSansTCUI-Regular.ttf` | Noto Sans TC UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/TC) `NotoSansTC-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
 | `fonts/ui/NotoSansHKUI-Regular.ttf` | Noto Sans HK UI Regular (interface face) | The Noto Project Authors (Adobe, Google) | converted from [notofonts/noto-cjk@f8d1575](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/HK) `NotoSansHK-Regular.otf` | OFL-1.1 (`fonts/ui/OFL.txt`) |
@@ -47,7 +48,7 @@ font names.
 
 The OFL allows these fonts to be bundled, embedded and redistributed with software, provided the
 licence text travels with them and the fonts are not sold on their own. "Shippori Mincho",
-"BIZ UD", "Noto" and "LXGW WenKai Lite" are the authors' names for their fonts; we use the files
+"BIZ UD", "Noto", "JetBrains Mono" and "LXGW WenKai Lite" are the authors' names for their fonts; we use the files
 unmodified, apart from the converted interface faces in `fonts/ui/`. LXGW WenKai Lite's upstream OFL reserves the names 霞鹜, 霞鶩, 落霞孤鹜, 落霞孤鶩 and
 LXGW; the bundled release member and Klee-One copyright notice stay byte-identical to upstream.
 

@@ -23,7 +23,8 @@ pub struct Entry {
     /// Where the file came from (a pinned upstream URL).
     pub source: String,
     /// The optional 9th field: `ui` marks the interface face for a CJK script, which an app
-    /// embeds after its build cuts it to the characters of the app's translation catalogs.
+    /// embeds after its build cuts it to the characters of the app's translation catalogs; `mono` marks the
+    /// monospace face, which leads an app's monospace family and is no fallback for other text.
     pub role: Option<String>,
 }
 

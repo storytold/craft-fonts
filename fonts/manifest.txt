@@ -2,7 +2,8 @@
 #   family | style | file (relative to the repo root) | scripts (ISO 15924, comma-separated) | licence | licence file | sha256 | source [| role]
 # The optional 9th field, role, is `ui` for the interface face of each CJK script: a full Regular
 # face that an app's build cuts to the characters of its translation catalogs. tools/ui-sources
-# writes the lines for the faces in fonts/ui/.
+# writes the lines for the faces in fonts/ui/. `mono` marks the monospace face, which leads an
+# app's monospace family and is no fallback for other text.
 # Lines starting with '#' and blank lines are ignored. Apps read this file from their build.rs when
 # CRAFT_FONTS_DIR is set (see docs/integration.md), so keep the format this simple.
 Shippori Mincho | Regular | fonts/shippori-mincho/ShipporiMincho-Regular.ttf | Jpan,Latn | OFL-1.1 | fonts/shippori-mincho/OFL.txt | 769b5269f0f9bc6534b352c0e6bd856a566e03ff788f107191c2d835863570b2 | https://github.com/google/fonts/tree/9710da1eacb3be272583c3224dcb70f9da6eadbb/ofl/shipporimincho
@@ -33,6 +34,7 @@ Noto Sans Ethiopic | Regular | fonts/noto-sans-ethiopic/NotoSansEthiopic.ttf | E
 Noto Color Emoji | Regular | fonts/noto-color-emoji/Noto-COLRv1.ttf | Zsye | OFL-1.1 | fonts/noto-color-emoji/OFL.txt | b8e25ea68db82f9e4d0aee921f4420be2be39887bd5c893a2ad98710531f9d0c | https://github.com/googlefonts/noto-emoji/tree/e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e/2D/fonts
 Noto Emoji | Regular | fonts/noto-emoji/NotoEmoji.ttf | Zsye | OFL-1.1 | fonts/noto-emoji/OFL.txt | de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551 | https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notoemoji
 Noto Sans Math | Regular | fonts/noto-sans-math/NotoSansMath-Regular.ttf | Zmth,Zsym | OFL-1.1 | fonts/noto-sans-math/OFL.txt | 3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d | https://github.com/google/fonts/tree/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/notosansmath
+JetBrains Mono | Regular | fonts/jetbrains-mono/JetBrainsMono-Regular.ttf | Latn,Cyrl,Grek | OFL-1.1 | fonts/jetbrains-mono/OFL.txt | a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f | https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip#fonts/ttf/JetBrainsMono-Regular.ttf | mono
 Noto Sans SC UI | Regular | fonts/ui/NotoSansSCUI-Regular.ttf | Hans | OFL-1.1 | fonts/ui/OFL.txt | 237d8a87c90c3d7d33bac465988dbda4b1ddc7f2a4d069ef49b9d1ed973d1477 | https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/SC | ui
 Noto Sans TC UI | Regular | fonts/ui/NotoSansTCUI-Regular.ttf | Hant | OFL-1.1 | fonts/ui/OFL.txt | d7157927cb01dc5cc5f328d5fec234c62451f61509085b56f006dfa327226825 | https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/TC | ui
 Noto Sans HK UI | Regular | fonts/ui/NotoSansHKUI-Regular.ttf | Hant-HK | OFL-1.1 | fonts/ui/OFL.txt | 6fcac2d4da36cf33afd77d42dc2f88505c8ce050fa36a02fbf6da4ac493386a1 | https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/SubsetOTF/HK | ui

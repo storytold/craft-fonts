@@ -22,7 +22,7 @@ This library is meant to have the following:
 |---|---|
 | `fonts/` | The font files, one directory per family, each with its licence. |
 | `fonts/ui/` | CJK interface faces with TrueType outlines, which apps cut to their own catalogs at build time (see below). |
-| `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source, and the role `ui` on the interface faces. |
+| `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source, and the role: `ui` on the interface faces, `mono` on the monospace face. |
 | `fonts/latin-manifest.txt` | Opt-in Latin presentation catalog, same format without roles: 18 families and 58 faces (about 20.6 MiB). Not in the default `FONTS` or `embed` payload. |
 | `fonts/simplified-chinese-manifest.txt` | Opt-in native-only Simplified Chinese row, same format without roles. Not in `FONTS` or the embed payload. |
 | `tools/ui-sources` | Regenerates `fonts/ui/` and its manifest lines (Python, run with `uv`). |
@@ -62,6 +62,7 @@ This library is meant to have the following:
 | Noto Color Emoji | Regular (COLRv1 colour vector glyphs) | Colour emoji | OFL-1.1 |
 | Noto Emoji | Regular (variable: wght) | Monochrome emoji, the last emoji fallback | OFL-1.1 |
 | Noto Sans Math | Regular | Math symbols; the return, tab and page key arrows (`↩`, `↵`, `⇥`, `⇤`, `⇞`, `⇟`) | OFL-1.1 |
+| JetBrains Mono | Regular (static) | Monospace text (role `mono`): Latin, Cyrillic, Greek | OFL-1.1 |
 | LXGW WenKai Lite | Regular (static) | Native-only opt-in Simplified Chinese fallback (Kai) | OFL-1.1 |
 
 ### Interface faces (`fonts/ui/`)
