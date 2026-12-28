@@ -252,7 +252,7 @@ one static weight-400 face without `fvar`/`avar`/`STAT`, outlines for `简体中
   document's requested font and the app's existing fallback faces. Preserve the app's asset
   exclusions, and do not treat a script tag as proof that every character in that script exists.
 - **Web (wasm32):** the recipe uses a fixed allowlist. Never embed the whole manifest: the
-  faces outside `fonts/ui/` are together about 72.8 MiB (76.3 MB), over typical per-file hosting limits.
+  faces outside `fonts/ui/` are together about 73.0 MiB (76.6 MB), over typical per-file hosting limits.
   Measure the raw bytes of each allowlisted font, plus raw and compressed wasm before and after,
   against the consumer's actual web gate. Do not call the result "within budget" without a named
   number and a real check. GridCraft's decision is documented in
@@ -311,6 +311,18 @@ TrueType quadratics. `tools/ui-sources` regenerates them and their manifest line
 `craft-fonts-tests` checks that each interface face is TrueType, covers its script's basic
 characters (kana; the first 3,500 Han of GB 2312 or Big5 level 1; the 2,350 KS X 1001 Hangul
 syllables) with outlines at their side bearings and has `vert`, and that the Noto faces have `locl`.
+
+## The monospace face (`role` = `mono`)
+
+JetBrains Mono Regular (274 KB) has the role `mono`. It leads an app's monospace family and is not a
+fallback for other text, which it would set in fixed-width letters.
+
+- craft-ui's font stack does this with the table `craft-fonts-build` writes: the face leads the
+  Monospace family and is left out of the others.
+- `Embed::new()` includes the face. An app that wants only it filters on `ManifestEntry::is_mono`;
+  one that has its own monospace face filters it out.
+- Code that registers every manifest face as a fallback, such as the recipe above, should skip
+  lines whose role is `mono` or put the face in the monospace family only.
 
 ## Releases and licences
 

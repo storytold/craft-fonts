@@ -48,7 +48,7 @@ pub struct Font {
     pub sha256: &'static str,
     /// Pinned upstream source.
     pub source: &'static str,
-    /// `Some("ui")` for an interface face (see [`Entry::role`]).
+    /// `Some("ui")` for an interface face, `Some("mono")` for the monospace face (see [`Entry::role`]).
     pub role: Option<&'static str>,
 }
 
@@ -63,6 +63,10 @@ pub const LATIN_MANIFEST: &str = "fonts/latin-manifest.txt";
 /// The role value of the interface faces: the CJK source faces an app embeds for its interface,
 /// after its build cuts them to the characters of its translation catalogs.
 pub const ROLE_UI: &str = "ui";
+
+/// The role value of the monospace face, which leads an app's monospace family and is no fallback
+/// for other text.
+pub const ROLE_MONO: &str = "mono";
 
 /// The fonts in [`FONTS`] meant for an ISO 15924 script (e.g. `"Jpan"`), in manifest order.
 pub fn for_script(script: &str) -> impl Iterator<Item = &'static Font> + '_ {

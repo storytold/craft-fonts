@@ -1,6 +1,8 @@
 //! Assertions on the font files themselves.
 
-use craft_fonts::{Entry, FONTS, Font, LATIN_FONTS, ROLE_UI, for_script, parse_manifest};
+use craft_fonts::{
+    Entry, FONTS, Font, LATIN_FONTS, ROLE_MONO, ROLE_UI, for_script, parse_manifest,
+};
 use sha2::{Digest, Sha256};
 use skrifa::attribute::{Style, Weight};
 use skrifa::instance::{LocationRef, Size};
@@ -2338,5 +2340,39 @@ fn ui_faces_are_glyf_sources_for_their_script() {
     }
     for script in ["Hans", "Hant", "Hant-HK", "Jpan", "Kore"] {
         assert!(scripts.contains(script), "no interface face for {script}");
+    }
+}
+
+/// The monospace face (`role` `mono`) draws Latin, Cyrillic and Greek text, every character as wide
+/// as the next. An app takes the one face with the role, so there must be exactly one.
+#[test]
+fn the_mono_face_sets_its_scripts_at_one_width() {
+    const TEXT: &str = concat!(
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+        " .,:;|+-=_/\\()[]{}<>#%&*\"'",
+        "ÀÉÎÕÜçñßøœŁžščřğı",
+        "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя",
+        "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψω",
+    );
+    let mono: Vec<&Font> = FONTS.iter().filter(|f| f.role == Some(ROLE_MONO)).collect();
+    let [f] = mono[..] else {
+        panic!("{} monospace faces; expected one", mono.len());
+    };
+    let data = bytes(f);
+    let font = FontRef::new(&data).unwrap_or_else(|e| panic!("{}: {e}", f.file));
+    let metrics = font.glyph_metrics(Size::unscaled(), LocationRef::default());
+    let charmap = font.charmap();
+    let width = |c: char| {
+        charmap
+            .map(c)
+            .and_then(|glyph| metrics.advance_width(glyph))
+    };
+    let space = width(' ');
+    assert!(space.is_some(), "{}: no space", f.file);
+    for c in TEXT.chars() {
+        assert_eq!(width(c), space, "{}: width of {c:?}", f.file);
+        if c != ' ' {
+            assert_glyph_outline(&font, f.file, c);
+        }
     }
 }
