@@ -25,6 +25,7 @@ This library is meant to have the following:
 | `fonts/manifest.txt` | Machine-readable list of the default fonts: family, style, file, scripts, licence, SHA-256, pinned source, and the role `ui` on the interface faces. |
 | `fonts/latin-manifest.txt` | Opt-in Latin presentation catalog, same format without roles: 18 families and 58 faces (about 20.6 MiB). Not in the default `FONTS` or `embed` payload. |
 | `fonts/simplified-chinese-manifest.txt` | Opt-in native-only Simplified Chinese row, same format without roles. Not in `FONTS` or the embed payload. |
+| `fonts/music-manifest.txt` | Opt-in music notation row (Bravura, SMuFL), same format without roles. Not in `FONTS` or the embed payload. |
 | `tools/ui-sources` | Regenerates `fonts/ui/` and its manifest lines (Python, run with `uv`). |
 | `ATTRIBUTION.md` | Authors, pinned sources and licences. |
 | `crates/craft-fonts` | Rust: the default and opt-in Latin manifests as static tables, finding a checkout (`CRAFT_FONTS_DIR`), loading them, and `embed` / `embed-latin` features that compile the fonts in. |
@@ -63,6 +64,7 @@ This library is meant to have the following:
 | Noto Emoji | Regular (variable: wght) | Monochrome emoji, the last emoji fallback | OFL-1.1 |
 | Noto Sans Math | Regular | Math symbols; the return, tab and page key arrows (`↩`, `↵`, `⇥`, `⇤`, `⇞`, `⇟`) | OFL-1.1 |
 | LXGW WenKai Lite | Regular (static) | Native-only opt-in Simplified Chinese fallback (Kai) | OFL-1.1 |
+| Bravura | Regular | Opt-in SMuFL music notation glyphs (`fonts/music-manifest.txt`) | OFL-1.1 |
 
 ### Interface faces (`fonts/ui/`)
 

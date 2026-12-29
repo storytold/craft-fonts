@@ -1,0 +1,5 @@
+# Opt-in music notation font (SMuFL). Same 8-field format as fonts/manifest.txt:
+#   family | style | file (relative to the repo root) | scripts (ISO 15924, comma-separated) | licence | licence file | sha256 | source
+# Apps that draw music notation read this file separately from fonts/manifest.txt. It is not part
+# of craft-fonts' default FONTS table or embed payload. Pinned release: bravura-1.482.
+Bravura | Regular | fonts/bravura/Bravura.otf | Zsym | OFL-1.1 | fonts/bravura/OFL.txt | cdf0f893ee1fdb64b7f6713d71ee0dcfc349c0ac01429a8e451b01a9e79f5f3b | https://github.com/steinbergmedia/bravura/tree/37b194378b710cc40e406ab6c4b07608bb9548ae/redist/otf
