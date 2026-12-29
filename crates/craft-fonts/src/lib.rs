@@ -136,6 +136,44 @@ pub fn load_latin(dir: &Path) -> Result<Vec<(Entry, Vec<u8>)>, LoadError> {
     load_manifest(dir, LATIN_MANIFEST)
 }
 
+/// Normalize an empty checkout directory path (e.g. `CRAFT_FONTS_DIR=""`) to `"."`.
+fn normalize_checkout_dir(dir: &Path) -> &Path {
+    if dir.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        dir
+    }
+}
+
+/// Open `path`, verify it resolves inside `base`, and read from the same file handle.
+fn read_confined_file(base: &Path, path: &Path) -> std::io::Result<Vec<u8>> {
+    let mut file = std::fs::File::open(path)?;
+    let canonical = std::fs::canonicalize(path)?;
+    if !canonical.starts_with(base) {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "font path escapes checkout directory",
+        ));
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        // Confirm the opened handle is the same inode that `canonical` resolves to
+        // without following symlinks, closing the open-vs-canonicalize window.
+        let opened = file.metadata()?;
+        let resolved = std::fs::symlink_metadata(&canonical)?;
+        if opened.dev() != resolved.dev() || opened.ino() != resolved.ino() {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::PermissionDenied,
+                "font path changed while opening",
+            ));
+        }
+    }
+    let mut bytes = Vec::new();
+    std::io::Read::read_to_end(&mut file, &mut bytes)?;
+    Ok(bytes)
+}
+
 /// Read the manifest at `rel` (e.g. [`MANIFEST`]) in the checkout at `dir` and every font it lists.
 ///
 /// # Errors
@@ -143,17 +181,22 @@ pub fn load_latin(dir: &Path) -> Result<Vec<(Entry, Vec<u8>)>, LoadError> {
 /// Returns `LoadError::Manifest` when the manifest is malformed and `LoadError::Io` when the
 /// manifest or a listed font file cannot be read.
 pub fn load_manifest(dir: &Path, rel: &str) -> Result<Vec<(Entry, Vec<u8>)>, LoadError> {
+    let dir = normalize_checkout_dir(dir);
     let manifest = dir.join(rel);
     let text = std::fs::read_to_string(&manifest).map_err(|error| LoadError::Io {
         path: manifest,
         error,
     })?;
     let entries = parse_manifest(&text).map_err(LoadError::Manifest)?;
+    let base = std::fs::canonicalize(dir).map_err(|error| LoadError::Io {
+        path: dir.to_path_buf(),
+        error,
+    })?;
     entries
         .into_iter()
         .map(|e| {
             let path = dir.join(&e.file);
-            std::fs::read(&path)
+            read_confined_file(&base, &path)
                 .map(|bytes| (e, bytes))
                 .map_err(|error| LoadError::Io { path, error })
         })
@@ -246,6 +289,56 @@ mod tests {
     }
 
     #[test]
+    fn manifest_paths_must_be_safe_relative_paths() {
+        let sha = "0".repeat(64);
+        let line = |file: &str, licence_file: &str| {
+            format!("A | B | {file} | Latn | OFL-1.1 | {licence_file} | {sha} | s")
+        };
+
+        for valid in ["fonts/foo/Foo-Regular.ttf", "fonts/foo/foo..bar.ttf", "f"] {
+            assert!(
+                parse_manifest(&line(valid, "fonts/foo/OFL.txt")).is_ok(),
+                "{valid}"
+            );
+        }
+
+        for unsafe_path in [
+            "/etc/passwd",
+            "//server/share/font.ttf",
+            r"\etc\passwd",
+            r"\\server\share\font.ttf",
+            r"C:\Windows\Fonts\arial.ttf",
+            "C:/Windows/Fonts/arial.ttf",
+            "C:relative.ttf",
+            "../escape.ttf",
+            "fonts/../../escape.ttf",
+            "fonts/a/../b.ttf",
+            r"..\escape.ttf",
+            "./fonts/a.ttf",
+            "fonts/./a.ttf",
+            "..",
+            ".",
+        ] {
+            assert_eq!(
+                parse_manifest(&line(unsafe_path, "fonts/foo/OFL.txt")),
+                Err(ManifestError::UnsafePath {
+                    line: 1,
+                    field: "file",
+                }),
+                "file={unsafe_path:?}"
+            );
+            assert_eq!(
+                parse_manifest(&line("fonts/foo/Foo-Regular.ttf", unsafe_path)),
+                Err(ManifestError::UnsafePath {
+                    line: 1,
+                    field: "licence file",
+                }),
+                "licence_file={unsafe_path:?}"
+            );
+        }
+    }
+
+    #[test]
     fn a_missing_checkout_is_an_error() {
         assert!(matches!(
             load(Path::new("/nonexistent/craft-fonts")),
@@ -254,6 +347,95 @@ mod tests {
         assert!(matches!(
             load_latin(Path::new("/nonexistent/craft-fonts")),
             Err(LoadError::Io { .. })
+        ));
+    }
+
+    struct TempWorkspace(PathBuf);
+
+    impl TempWorkspace {
+        fn new(prefix: &str) -> Self {
+            let root = std::env::temp_dir();
+            let pid = std::process::id();
+            let nanos = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0);
+            for attempt in 0u32..100 {
+                let path = root.join(format!("{prefix}-{pid}-{nanos}-{attempt}"));
+                match std::fs::create_dir(&path) {
+                    Ok(()) => return Self(path),
+                    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                    Err(e) => panic!("creating temp workspace {}: {e}", path.display()),
+                }
+            }
+            panic!("could not create unique temp workspace for {prefix}");
+        }
+
+        fn path(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    impl Drop for TempWorkspace {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn empty_checkout_dir_normalizes_to_dot() {
+        assert_eq!(normalize_checkout_dir(Path::new("")), Path::new("."));
+        assert_eq!(
+            normalize_checkout_dir(Path::new("checkout")),
+            Path::new("checkout")
+        );
+        let err = load_manifest(Path::new(""), "missing-manifest.txt").unwrap_err();
+        assert!(matches!(
+            err,
+            LoadError::Io { ref path, .. } if path == Path::new("./missing-manifest.txt")
+        ));
+    }
+
+    #[test]
+    fn read_confined_file_reads_inside_and_rejects_outside() {
+        let ws = TempWorkspace::new("craft-fonts-read-confined");
+        let checkout = ws.path().join("checkout");
+        let fonts_dir = checkout.join("fonts");
+        std::fs::create_dir_all(&fonts_dir).unwrap();
+        let inside = fonts_dir.join("ok.ttf");
+        std::fs::write(&inside, b"ok").unwrap();
+        let outside = ws.path().join("escape.ttf");
+        std::fs::write(&outside, b"outside").unwrap();
+
+        let base = std::fs::canonicalize(&checkout).unwrap();
+        assert_eq!(read_confined_file(&base, &inside).unwrap(), b"ok");
+        assert_eq!(
+            read_confined_file(&base, &outside).unwrap_err().kind(),
+            std::io::ErrorKind::PermissionDenied
+        );
+    }
+
+    #[test]
+    fn load_manifest_rejects_traversal_entry() {
+        let ws = TempWorkspace::new("craft-fonts-confinement");
+        let checkout = ws.path().join("checkout");
+        let fonts_dir = checkout.join("fonts");
+        std::fs::create_dir_all(&fonts_dir).unwrap();
+        let outside = ws.path().join("escape.ttf");
+        std::fs::write(&outside, b"outside").unwrap();
+        let manifest = format!(
+            "A | B | ../escape.ttf | Latn | OFL-1.1 | fonts/OFL.txt | {} | s\n",
+            "0".repeat(64)
+        );
+        std::fs::write(fonts_dir.join("manifest.txt"), manifest).unwrap();
+
+        let err = load(&checkout).unwrap_err();
+        assert!(matches!(
+            err,
+            LoadError::Manifest(ManifestError::UnsafePath {
+                line: 1,
+                field: "file",
+            })
         ));
     }
 
