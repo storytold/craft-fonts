@@ -28,7 +28,7 @@ This library is meant to have the following:
 | `tools/ui-sources` | Regenerates `fonts/ui/` and its manifest lines (Python, run with `uv`). |
 | `ATTRIBUTION.md` | Authors, pinned sources and licences. |
 | `crates/craft-fonts` | Rust: the default and opt-in Latin manifests as static tables, finding a checkout (`CRAFT_FONTS_DIR`), loading them, and `embed` / `embed-latin` features that compile the fonts in. |
-| `crates/craft-fonts-tests` | Tests asserted on these fonts: checksums, licences, family/style names, Inter/Latin provenance and faces, Japanese/Korean/Hebrew/Devanagari/symbol coverage and outlines, codepoint coverage of the other Indian scripts, Armenian/Ethiopic/emoji/key-symbol coverage, static-face metadata, vertical-text (`vert`/`vrt2`) support, and that each interface face is TrueType, covers its script's basic characters and has the layout features it needs. |
+| `crates/craft-fonts-tests` | Tests asserted on these fonts: checksums, licences, family/style names, Inter/Latin provenance and faces, Japanese/Korean/Hebrew/Devanagari/Myanmar/symbol coverage and outlines, codepoint coverage of the other Indian scripts, Armenian/Ethiopic/emoji/key-symbol coverage, static-face metadata, vertical-text (`vert`/`vrt2`) support, and that each interface face is TrueType, covers its script's basic characters and has the layout features it needs. |
 | `docs/integration.md` | How an app uses craft-fonts as a fully optional build input. |
 
 ### Fonts
@@ -62,6 +62,7 @@ This library is meant to have the following:
 | Noto Color Emoji | Regular (COLRv1 colour vector glyphs) | Colour emoji | OFL-1.1 |
 | Noto Emoji | Regular (variable: wght) | Monochrome emoji, the last emoji fallback | OFL-1.1 |
 | Noto Sans Math | Regular | Math symbols; the return, tab and page key arrows (`↩`, `↵`, `⇥`, `⇤`, `⇞`, `⇟`) | OFL-1.1 |
+| Noto Sans Myanmar | Regular (static) | Myanmar document text | OFL-1.1 |
 | LXGW WenKai Lite | Regular (static) | Native-only opt-in Simplified Chinese fallback (Kai) | OFL-1.1 |
 
 ### Interface faces (`fonts/ui/`)
